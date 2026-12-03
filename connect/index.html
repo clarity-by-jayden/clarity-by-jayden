@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Connect with Jayden, explore Clarity by Jayden and join Queer Between the Lines.">
+  <meta name="description" content="Connect with Jayden, explore Clarity by Jayden and Clarity Labs, and join Queer Between the Lines.">
   <title>Connect — Clarity by Jayden</title>
   <style>
     :root {
@@ -289,6 +289,15 @@
     .clarity-tile .window-bar { background: var(--purple); }
     .clarity-tile h3 em { color: var(--purple); }
     .clarity-tile .tile-body { background: var(--lilac); }
+    .labs-tile { border-radius: 0; background: #c6c6c6; border: 3px solid; border-color: white #333 #333 white; box-shadow: 6px 6px 0 var(--ink); padding: 4px; }
+    .labs-tile .window-bar { background: #21164e; border: 0; font-family: Tahoma, Arial, sans-serif; letter-spacing: 0; text-transform: none; }
+    .labs-tile .tile-body { background: #f5f3e9; margin-top: 4px; color: #111; }
+    .labs-tile h3 { font-family: Tahoma, Arial, sans-serif; font-size: 42px; letter-spacing: -.06em; line-height: .95; }
+    .labs-heading-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .labs-heading-row h3 { margin: 12px 0 0; font-size: clamp(29px, 10vw, 42px); }
+    .labs-pixel-logo { width: 58px; height: 58px; flex: 0 0 58px; }
+    .labs-tile .labs-status { margin-top: 14px; padding: 10px; background: #101012; color: #c9ffac; font: 12px/1.5 monospace; border: 2px inset #aaa; }
+    .labs-tile .action-link { background: #c6c6c6; color: #111; border-color: white #333 #333 white; box-shadow: 2px 2px #111; font-family: Tahoma, Arial, sans-serif; }
     .qbtl-tile { background: var(--q-paper); border-color: var(--q-ink); box-shadow: 7px 7px 0 var(--q-pink); transform: rotate(-.7deg); }
     .qbtl-tile .window-bar { background: var(--q-blue); color: white; border-color: var(--q-ink); }
     .qbtl-tile .dots i { border-color: var(--q-ink); }
@@ -430,6 +439,25 @@
       </div>
     </section>
 
+
+    <section aria-labelledby="labs-heading">
+      <div class="tiles single">
+        <article class="window site-tile labs-tile">
+          <div class="window-bar"><span aria-hidden="true">▣</span><span>Clarity Labs.exe</span><b aria-hidden="true">×</b></div>
+          <div class="tile-body">
+            <div>
+              <p class="meta">Notion / experiments / curiosity</p>
+              <div class="labs-heading-row"><h3 id="labs-heading">Clarity Labs</h3><svg class="labs-pixel-logo" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-label="Pixelated Notion logo"><path fill="#a3a3a3" d="M15 10H48V14H55V20H59V55H53V59H15Z"/><path fill="#111" d="M7 8H43V10H48V14H53V18H55V52H51V56H13V52H7Z"/><path fill="#fff" d="M11 12H42V14H47V18H15V16H11Z"/><path fill="#bbb" d="M11 20H15V50H11Z"/><path fill="#ddd" d="M47 22H51V50H47Z"/><path fill="#fff" d="M17 22H45V50H17Z"/><path fill="#111" d="M20 27H29V30H32V34H35V38H38V27H43V29H41V46H36V43H33V39H30V35H27V44H30V46H20V44H23V29H20Z"/></svg></div>
+              <p class="labs-status">C:\LABS&gt; Good stuff compiling... █</p>
+            </div>
+            <div>
+              <p>My playground for Notion templates, scripts, integrations and AI. Built with curiosity. Shared without gatekeeping. Explore the preview and sign up for Lab Notes.</p>
+              <a class="action-link" href="https://claritybyjayden.online/labs/?utm_source=link-page&amp;utm_medium=link-page&amp;utm_campaign=link-page&amp;utm_content=clarity-labs" target="_blank" rel="noopener noreferrer">Explore Clarity Labs <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
 
     <section aria-labelledby="side-heading">
       <div class="tiles single">
