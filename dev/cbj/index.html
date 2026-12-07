@@ -396,6 +396,30 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
 @media(max-width:900px){.offers .partner-copy{grid-template-columns:1fr}.partnership-track{grid-template-columns:1fr;gap:30px;padding-left:0}.partnership-track:before{top:22px;bottom:22px;left:22px;right:auto;border-top:0;border-left:3px dashed var(--purple)}.partnership-track li{padding-left:66px;min-height:110px}.track-number{position:absolute;left:0;top:0}.example-row{grid-template-columns:1fr 1fr}.example-row>div:first-child{grid-column:1/-1}}
 @media(max-width:580px){.example-row{grid-template-columns:1fr;gap:16px}.example-row>div:first-child{grid-column:auto}.example-result{padding-left:14px}.offers .partner-copy p{padding-left:16px}}
 
+
+/* Refined hero and featured client work */
+.hero.shell-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);align-items:stretch}
+.hero-main{display:flex;flex-direction:column}
+.hero-main .hero-copy{flex:1;display:flex;flex-direction:column;justify-content:center}
+.hero-side{height:auto;display:flex;flex-direction:column}
+.hero-side .answer-card{order:-1;flex:none;height:auto;min-height:0;background:var(--cream);overflow:visible}
+.hero-side .answer-card>img{display:block;flex:none;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;border-radius:0 0 9px 9px}
+.hero-side .search-card{flex:none}
+.work-examples{background:var(--cream);border-block:3px solid var(--ink)}
+.work-examples .section-heading>p{color:var(--ink)}
+.case-feature{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.case-copy h3{font-size:clamp(26px,3vw,42px);line-height:1.1;letter-spacing:-.03em;margin:16px 0}
+.case-copy>p:not(.tag){font-size:17px;line-height:1.65;max-width:570px}
+.case-visual{background:#9bdcf0;box-shadow:6px 6px 0 var(--ink)}
+.case-screen{padding:clamp(18px,3vw,34px)}
+.case-node{background:var(--cream);border:2px solid var(--ink);border-radius:7px;padding:14px;display:flex;justify-content:space-between;gap:12px;font-weight:800}
+.case-node span{color:var(--ink)}
+.case-accent{background:var(--lime)}
+.case-connector{text-align:center;font-size:24px;font-weight:900;line-height:1.2}
+.case-caption{font-size:12px;margin:16px 0 0;color:var(--ink)}
+@media(max-width:900px){.hero.shell-grid{grid-template-columns:1fr}.hero-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.hero-side .answer-card{order:0}.case-feature{grid-template-columns:1fr}}
+@media(max-width:580px){.hero-side{display:flex;flex-direction:column}.hero-side>*{width:100%}.hero-side .answer-card{order:-1}.hero-main .hero-copy{display:block}}
+
 </style>
 </head>
 <body>
@@ -492,11 +516,11 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
   <p class="pricing-note">Your Blueprint is yours to use. Ongoing support is optional and scoped together.</p>
 </section>
 <section class="work-examples section-block" id="approach">
-  <div class="section-heading"><div><p class="tag">Clarity in practice</p><h2>Real work. Practical improvements.</h2></div><p>From marketing journeys to connected systems, here's what working together can look like.</p></div>
-  <div class="example-list">
-    <article class="example-row"><div><span class="tag">Marketing workflows</span><h3>Painting with Nicola</h3></div><div><span class="tag">The work</span><p>Built a Christmas lead magnet with automated daily emails and downloadable painting resources.</p></div><div class="example-result"><span class="tag">What changed</span><p>New subscribers can receive the 12-day series automatically, starting when they join.</p></div></article>
-    <article class="example-row"><div><span class="tag">Connected systems</span><h3>Clarity by Jayden</h3></div><div><span class="tag">The work</span><p>Connected Google Analytics to Notion to bring website performance data into a working dashboard.</p></div><div class="example-result"><span class="tag">What changed</span><p>Campaign, landing page, device and geographic performance can be explored in one workspace.</p></div></article>
-  </div>
+  <div class="section-heading"><div><p class="tag">Clarity in practice</p><h2>Good ideas deserve better systems.</h2></div><p>Here's how I help turn ideas into something that actually works.</p></div>
+  <article class="case-feature">
+    <div class="case-copy"><p class="tag">Painting with Nicola · Marketing automation</p><h3>From a Christmas campaign to an ongoing customer journey.</h3><p>We turned a seasonal painting challenge into an automated experience. Whenever someone signs up, they receive their own sequence of daily painting resources, without Nicola having to send each email manually.</p></div>
+    <div class="window case-visual"><div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span>customer_journey</span><b>×</b></div><div class="case-screen"><div class="case-node">New subscriber <span>✓</span></div><div class="case-connector" aria-hidden="true">↓</div><div class="case-node">Welcome email <span>✓</span></div><div class="case-connector" aria-hidden="true">↓</div><div class="case-node case-accent">12 daily painting resources <span>↻</span></div><p class="case-caption">Illustration of the automated workflow</p></div></div>
+  </article>
 </section>
 
   <aside class="principles" aria-label="Clarity principles">
