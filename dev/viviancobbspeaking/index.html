@@ -515,12 +515,18 @@ body{background:var(--white)}
 @media(max-width:370px){
   .hero h1{font-size:10.9vw}
 }
-.newsletter-section{background:var(--violet);color:var(--white);padding-block:clamp(2.5rem,5vw,4.75rem)}
+.newsletter-section{background:var(--lavender);color:var(--ink);padding-block:clamp(2.5rem,5vw,4.75rem)}
 .newsletter-inner{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.5rem 3rem;align-items:center}
 .newsletter-inner h2{font-size:clamp(2.5rem,5vw,5rem)}
-.newsletter-inner .eyebrow{color:var(--lavender);margin-bottom:.65rem}
+.newsletter-inner .eyebrow{color:var(--ink);margin-bottom:.65rem}
 .newsletter-inner h2 + p{margin-top:.8rem}
-.newsletter-status{border-top:4px solid var(--teal);background:var(--lavender);color:var(--ink);padding:1.1rem 1.4rem}
+.newsletter-preview{border-top:4px solid var(--teal);background:var(--white);padding:1.1rem 1.4rem}
+.newsletter-preview fieldset{min-width:0;margin:0;padding:0;border:0}
+.newsletter-preview label{display:block;margin-bottom:.4rem;font-weight:700}
+.newsletter-fields{display:flex;flex-wrap:wrap;gap:.6rem}
+.newsletter-fields input{flex:1 1 12rem;min-width:0;width:100%;padding:.6rem .7rem;border:1px solid var(--ink);background:var(--white);color:var(--ink);font:inherit;opacity:1}
+.newsletter-fields .button:disabled{opacity:.8;cursor:default}
+.newsletter-preview p{margin-top:.65rem;font-size:.95rem}
 @media(max-width:760px){.newsletter-inner{grid-template-columns:minmax(0,1fr)}}
 </style>
   <script src="./nav.js" defer></script>
@@ -675,7 +681,16 @@ body{background:var(--white)}
           <p>Because the conversations that matter shouldn’t end.</p>
         </div>
         <!-- Replace this placeholder with the Constant Contact signup embed. -->
-        <p class="newsletter-status">Email signup coming soon.</p>
+        <form class="newsletter-preview" aria-labelledby="newsletter-title" aria-describedby="newsletter-status">
+          <fieldset disabled>
+            <label for="newsletter-email">Email address</label>
+            <div class="newsletter-fields">
+              <input type="email" id="newsletter-email" placeholder="you@example.com">
+              <button class="button" type="button">Subscribe</button>
+            </div>
+          </fieldset>
+          <p id="newsletter-status">Email signup coming soon.</p>
+        </form>
       </div>
     </section>
 
