@@ -439,6 +439,7 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
 .hero-credential{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.3);color:#fff;font-size:14px}.hero-credential img{display:block;width:132px;height:auto;object-fit:contain}
 
 .hero-about-link{color:inherit;text-decoration:none;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}.hero-about-link:hover{transform:translateY(-3px)}.hero-about-link:focus-visible{outline:3px solid var(--lime);outline-offset:5px}
+.about-media{grid-area:portrait;position:relative;isolation:isolate;width:100%;max-width:560px;padding:0 0 0 0;min-height:390px;display:flex;align-items:flex-end;justify-content:flex-start}.about-media .about-reel{position:absolute;top:0;right:0;width:88%;z-index:0;transform:rotate(3deg);box-shadow:7px 7px 0 #bba4dc;overflow:hidden}.about-reel video{display:block;width:100%;aspect-ratio:640/352;object-fit:cover}.about-media .portrait{position:relative;z-index:1;width:48%;max-width:260px;transform:rotate(-4deg);margin-top:170px}.about-media .portrait img{aspect-ratio:1;object-fit:cover}@media(max-width:580px){.about-media{min-height:0;padding-top:0}.about-media .portrait{margin-top:35%;width:48%}}
 </style>
 </head>
 <body>
@@ -517,7 +518,7 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
       </div>
       <a class="window answer-card hero-about-link" href="#about" aria-label="Meet Jayden — jump to About">
         <div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span>JAYDEN_IRL</span><b>×</b></div>
-        <video class="hero-showreel" autoplay muted loop playsinline preload="metadata" poster="/assets/images/clarity-irl-poster.jpg" aria-hidden="true"><source src="/assets/videos/clarity-irl-showreel.mp4" type="video/mp4"></video>
+        <img src="https://si4io.mjt.lu/img2/si4io/2572f955-1226-4819-a8cc-861db5f81030/content" alt="Jayden at work"/>
         </a>
     </aside>
   </section>
@@ -545,10 +546,10 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
       
       <h2>Hi, I’m Jayden. Professional untangler.</h2>
     </div>
-    <div class="window portrait">
+    <div class="about-media"><div class="window about-reel"><div class="window-bar light"><div class="dots"><i></i><i></i><i></i></div><span>JAYDEN_IRL.MP4</span><b>×</b></div><video class="hero-showreel" autoplay muted loop playsinline preload="metadata" poster="/assets/images/clarity-irl-poster.jpg" aria-hidden="true"><source src="/assets/videos/clarity-irl-showreel.mp4" type="video/mp4"></video></div><div class="window portrait">
       <div class="window-bar light"><div class="dots"><i></i><i></i><i></i></div><span>meet_jayden.jpg</span><b>×</b></div>
       <img src="https://si4io.mjt.lu/img2/si4io/a2091767-b752-4ce4-8942-0cd8408059bf/content" alt="Jayden, founder of Clarity"/>
-    </div>
+    </div></div>
     <div class="about-copy">
       <p>I’m a problem solver, strategist and hands-on doer with almost a decade of corporate client services experience behind me.</p>
       <p>I work where people, processes, tools and customer experiences meet. I untangle what is unclear, remove what is unnecessarily complicated and build practical systems that can survive real life.</p>
