@@ -9,7 +9,7 @@
     { label: 'The Book', path: 'index.html#book' },
     { label: 'Meet Vivian', path: 'meet-vivian/index.html' },
     { label: 'Read & Listen', path: 'index.html#resources' },
-    { label: 'Book Vivian', path: 'https://viviancobbspeaking.com/book-vivian', button: true },
+    { label: 'Book Vivian', path: 'contact/index.html', button: true },
   ];
 
   const styles = document.createElement('style');
