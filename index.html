@@ -843,13 +843,22 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
  if(motion.matches)return;
  const final=wire.getAttribute('d'), length=wire.getTotalLength(), count=420;
  const points=Array.from({length:count},(_,i)=>wire.getPointAtLength(length*i/(count-1)));
- const knot=points.map((p,i)=>{const t=i/(count-1), a=t*Math.PI*14;return {x:172+47*Math.sin(a)*Math.cos(a*.43)+22*Math.sin(a*1.7),y:40+25*Math.cos(a*.87)+9*Math.sin(a*1.9)}});
- const draw=(mix)=>{wire.setAttribute('d',points.map((p,i)=>{const k=knot[i], x=k.x+(p.x-k.x)*mix,y=k.y+(p.y-k.y)*mix;return (i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)}).join(' '));};
- draw(0);
- let frame=0;
- const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;observer.disconnect();let start;const animate=now=>{if(motion.matches){wire.setAttribute('d',final);return;}start??=now;const t=Math.min(1,Math.max(0,(now-start-300)/2600));const eased=t*t*(3-2*t);draw(eased);if(t<1)frame=requestAnimationFrame(animate);else wire.setAttribute('d',final);};frame=requestAnimationFrame(animate);},{threshold:.4});
+ const knot=points.map((p,i)=>{const t=i/(count-1),a=t*Math.PI*14;return {x:172+47*Math.sin(a)*Math.cos(a*.43)+22*Math.sin(a*1.7),y:40+25*Math.cos(a*.87)+9*Math.sin(a*1.9)}});
+ const highlight=wire.cloneNode(false);highlight.removeAttribute('class');highlight.setAttribute('stroke','#c5ff43');highlight.setAttribute('stroke-width','4.8');highlight.setAttribute('opacity','0');highlight.setAttribute('pathLength','100');wire.after(highlight);
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ const draw=(elapsed)=>{
+ const progress=clamp((elapsed-450)/3000),tight=1-.13*Math.sin(Math.PI*clamp(elapsed/450));
+ const d=points.map((p,i)=>{const u=i/(count-1),k=knot[i],v=clamp((progress-u*.68)/.32),ease=v*v*(3-2*v),bounce=.035*Math.sin(v*Math.PI*3)*Math.sin(v*Math.PI),mix=ease+bounce;
+ const x=172+(k.x-172)*tight,y=40+(k.y-40)*tight;
+ return (i?'L':'M')+(x+(p.x-x)*mix).toFixed(2)+' '+(y+(p.y-y)*mix).toFixed(2);}).join(' ');
+ wire.setAttribute('d',d);highlight.setAttribute('d',d);
+ const head=progress*110-5;highlight.setAttribute('stroke-dasharray','8 92');highlight.setAttribute('stroke-dashoffset',String(-head));highlight.setAttribute('opacity',String(.85*Math.sin(Math.PI*progress)));
+ };
+ draw(0);let frame=0;
+ const finish=()=>{wire.setAttribute('d',final);highlight.remove();};
+ const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;observer.disconnect();let start;const animate=now=>{if(motion.matches){finish();return;}start??=now;const elapsed=now-start;draw(elapsed);if(elapsed<3900)frame=requestAnimationFrame(animate);else finish();};frame=requestAnimationFrame(animate);},{threshold:.4});
  observer.observe(word);
- motion.addEventListener('change',()=>{if(motion.matches){observer.disconnect();cancelAnimationFrame(frame);wire.setAttribute('d',final);}});
+ motion.addEventListener('change',()=>{if(motion.matches){observer.disconnect();cancelAnimationFrame(frame);finish();}});
 })();
 </script>
 </body>
