@@ -117,11 +117,10 @@ ul{padding-left:1.25em}
 
 
 
-.workshop-intro{padding-block:clamp(2.8rem,5.5vw,5rem) clamp(1.6rem,3vw,3rem)}
+.workshop-intro{background:var(--violet);color:var(--white);padding-block:clamp(2.8rem,5.5vw,5rem) clamp(1.6rem,3vw,3rem)}
 .workshop-intro h1{font-size:clamp(3.3rem,8.4vw,8.6rem);line-height:.88;letter-spacing:-.055em}
-.workshop-intro h1 em{color:var(--violet)}
 .workshop-intro p{margin-block-start:1.25rem;max-width:53ch}
-.workshop-main{padding-block-end:clamp(3rem,6vw,6rem)}
+.workshop-main{padding-block-start:clamp(1.6rem,3vw,3rem);padding-block-end:clamp(3rem,6vw,6rem)}
 .workshop-grid,.retreat-grid{
   display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
   gap:clamp(2rem,5.7vw,6rem);align-items:center
@@ -177,14 +176,16 @@ ul{padding-left:1.25em}
 
   
   <main id="main" tabindex="-1">
-    <header class="wrap workshop-intro">
-      <h1>Workshops</h1>
-      <p>Make time for the conversations you’ve been putting off. Vivian’s guided workshops give you a chance to practise what to say and decide what comes next.</p>
+    <header class="workshop-intro">
+      <div class="wrap">
+        <h1>Workshops</h1>
+        <p>Make time for the conversations you’ve been putting off. Vivian’s guided workshops give you a chance to practice what to say and decide what comes next.</p>
+      </div>
     </header>
     <section class="workshop-main" aria-labelledby="workshop-title">
       <div class="wrap workshop-grid">
         <div>
-          <h2 id="workshop-title">Practise what to say</h2>
+          <h2 id="workshop-title">Practice what to say</h2>
           <p>In these group workshops, Vivian draws on <em>Unspoken Costs</em> to help participants explore the beliefs and emotions that shape their money decisions. Guided reflection and conversation exercises give people a chance to try opening a difficult conversation and hear how others approach it.</p>
           <ul>
             <li>Identify a topic you’ve been putting off and what makes it hard to raise.</li>
