@@ -94,13 +94,11 @@ ul{padding-left:1.25em}
 .book-cover img{width:100%}
 .book-award-seal{filter:drop-shadow(0 .23rem .32rem #1c3b4a55)}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .book-cover{transition:transform .36s ease}
   .book-cover::after{
     content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
     background:linear-gradient(113deg,transparent 38%,#ffffff25 47%,#ffffff65 50%,transparent 60%) 100% 50% / 270% 100% no-repeat;
     mix-blend-mode:screen
   }
-  .book-cover:hover{transform:perspective(720px) rotateY(-5deg) rotateZ(-1deg) translateY(-3px)}
   .book-cover:hover::after{animation:book-cover-shine .65s ease-out}
 }
 @keyframes book-cover-shine{
