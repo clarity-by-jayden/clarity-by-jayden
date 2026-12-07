@@ -445,6 +445,7 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
 @media(min-width:901px){.principles{min-height:145px;align-items:flex-start;padding-top:20px;padding-bottom:80px;box-sizing:border-box}}
 .hero-labs{display:block;margin-top:20px;padding:15px 17px;border:1px solid #c6aee5;border-radius:8px;color:white;text-decoration:none;transition:background .2s,border-color .2s}.hero-labs:hover{background:rgba(255,255,255,.08);border-color:var(--lime)}.hero-labs:focus-visible{outline:3px solid var(--lime);outline-offset:4px}.hero-labs-title{display:flex;align-items:center;gap:9px;color:var(--lime);font-size:19px;margin-bottom:7px}.hero-labs-title span{margin-left:auto}.hero-labs>b{font-size:14px}.hero-labs p{font-size:13px;line-height:1.45;margin:5px 0 8px;color:white}.hero-labs-cta{color:var(--lime);font-size:13px;font-weight:700}
 .hero-labs{margin-top:12px;padding:9px 12px}.hero-labs-title{font-size:16px;margin-bottom:2px}.hero-labs-title svg{width:18px;height:18px}.hero-labs>b{display:none}.hero-labs p{margin:2px 0 4px;font-size:12px}.hero-labs-cta{font-size:12px}.hero-side .answer-card>img{flex:1 1 auto;height:0;min-height:200px;max-height:none;object-fit:cover}@media(max-width:900px){.hero-side .answer-card>img{flex:none;height:240px}}@media(max-width:580px){.hero-side .answer-card>img{height:260px}}
+.labs-window{background:var(--ink);color:white;position:relative;flex:1 0 auto;min-width:0}.labs-window-body{padding:18px 20px}.labs-window .hero-credential{margin:0;padding:0 0 12px;border-top:0;border-bottom:1px solid #ffffff40;gap:10px;font-size:12px}.labs-window .hero-credential img{width:120px}.labs-window .hero-labs{margin-top:12px;padding:0;border:0}.labs-window .hero-labs-title{font-size:20px}.labs-window .hero-labs>b{display:block;margin-top:5px}.labs-window .hero-labs p{font-size:13px;margin:6px 0 10px}.hero-main .hero-copy{flex:1;display:flex;flex-direction:column;justify-content:center}@media(min-width:901px){.hero.shell-grid{gap:0;isolation:isolate}.hero-main{position:relative;z-index:0}.hero-side{position:relative;z-index:1;margin-left:-12px;padding-top:12px;padding-bottom:12px;gap:0}.hero-side .search-card{position:relative;z-index:2;margin-right:12px}.labs-window{margin-top:-8px;margin-left:12px;z-index:1}.labs-window-body{padding-top:22px}.hero-main .hero-copy{padding-right:clamp(36px,5vw,75px)}}@media(max-width:900px){.labs-window{margin:0}.hero-side{gap:18px}}
 </style>
 </head>
 <body>
@@ -480,13 +481,8 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
         <h1>You don’t have to figure it all out alone.</h1>
         <p>I work alongside business owners to solve problems, simplify operations and unlock opportunities for growth. A partner who thinks strategically, challenges constructively and gets things done.</p>
         <div class="cta-stack"><a class="chunky lime-button" href="https://calendar.notion.so/meet/jayden-cooke/clarity20" target="_blank" rel="noopener noreferrer">Book a free Chemistry Call <span>↗</span></a><p>Let’s see if we click. Free 20-minute conversation, no obligation.</p></div>
-        <div class="hero-credential"><img src="https://si4io.mjt.lu/img2/si4io/20bbf2d0-254e-4138-84e2-a06b4a00308a/content" alt="Notion Official Ambassador"><span>Notion Ambassador since 2022</span></div>
-        <a class="hero-labs" href="https://claritybyjayden.online/clarity-labs/">
-          <div class="hero-labs-title"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7 15h10"/></svg><strong>Clarity Labs</strong><span aria-hidden="true">↗</span></div>
-          <b>Experiment. Build. Share.</b>
-          <p>Notion templates, integrations, experiments and resources. Built in the open, without the gatekeeping.</p>
-          <span class="hero-labs-cta">Explore the Labs ↗</span>
-        </a>
+        
+        
       </div>
     </div>
     <aside class="hero-side">
@@ -527,10 +523,12 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
           </li>
         </ul>
       </div>
-      <a class="window answer-card hero-about-link" href="#about" aria-label="Meet Jayden — jump to About">
-        <div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span>JAYDEN_IRL</span><b>×</b></div>
-        <img src="https://si4io.mjt.lu/img2/si4io/2572f955-1226-4819-a8cc-861db5f81030/content" alt="Jayden at work"/>
-        </a>
+      <div class="window labs-window"><div class="window-bar light"><div class="dots"><i></i><i></i><i></i></div><span>CLARITY_LABS</span><b>×</b></div><div class="labs-window-body"><div class="hero-credential"><img src="https://si4io.mjt.lu/img2/si4io/20bbf2d0-254e-4138-84e2-a06b4a00308a/content" alt="Notion Official Ambassador"><span>Notion Ambassador since 2022</span></div><a class="hero-labs" href="https://claritybyjayden.online/clarity-labs/">
+          <div class="hero-labs-title"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7 15h10"/></svg><strong>Clarity Labs</strong><span aria-hidden="true">↗</span></div>
+          <b>Experiment. Build. Share.</b>
+          <p>Notion templates, integrations, experiments and resources. Built in the open, without the gatekeeping.</p>
+          <span class="hero-labs-cta">Explore the Labs ↗</span>
+        </a></div></div>
     </aside>
   </section>
 
