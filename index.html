@@ -450,12 +450,9 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
 @media(min-width:1100px){.hero.shell-grid{padding-top:48px;padding-bottom:58px}.hero-main{min-height:440px}.hero-main .hero-copy{padding:42px 21% 36px}.hero-main .hero-copy h1{font-size:clamp(32px,3.25vw,49px);text-wrap:balance}.hero-side .search-card{transform:translateY(-26px)}.hero-side .labs-window{transform:translateY(26px);box-shadow:6px 6px 0 var(--ink)}}
 .labs-window .hero-credential{margin:12px 0 0;padding:12px 0 0;border-bottom:0;border-top:1px solid #ffffff40}.labs-window .hero-labs{margin-top:0}
 .search-card li button,.search-card li .task-box{animation:none!important}.search-card li button{height:40px;min-height:40px;color:var(--ink);padding:3px 2px}.search-card li span{color:var(--ink)}.search-card .status-controls{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:0 16px 4px}.status-controls .status-hint{margin:0;font-size:10px}.status-sound{background:transparent;border:0;text-decoration:underline;color:var(--ink);font-size:10px;white-space:nowrap;cursor:pointer}.status-all{background:var(--lime);border:2px solid var(--ink);border-radius:4px;padding:2px 6px;font-weight:700;cursor:pointer;color:var(--ink)}@media(max-width:380px){.search-card li button{height:52px;min-height:52px}}
-/* About: a one-time visual untangling, without changing layout. */
-.untangle-word{display:inline-block;white-space:nowrap}
-.untangle-letter{display:inline-block;transform-origin:center;transform:none}
-.untangle-word.is-untangling .untangle-letter{animation:clarity-untangle 1150ms cubic-bezier(.22,.75,.25,1) var(--ud) both}
-@keyframes clarity-untangle{0%{transform:translate(var(--ux),var(--uy)) rotate(var(--ur))}22%{transform:translate(calc(var(--ux)*.8),calc(var(--uy)*.8)) rotate(calc(var(--ur)*.8))}100%{transform:translate(0,0) rotate(0)}}
-@media(prefers-reduced-motion:reduce){.untangle-word.is-untangling .untangle-letter{animation:none}}
+/* About: continuous wire morph */
+.untangle-word{display:inline-block;width:5.6em;max-width:100%;vertical-align:-.32em;line-height:0;white-space:nowrap}
+.untangle-word svg{display:block;width:100%;height:auto;overflow:visible;color:inherit}
 </style>
 </head>
 <body>
@@ -530,7 +527,7 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
   <section class="about section-block" id="about">
     <div class="about-heading">
       
-      <h2>Hi, I’m Jayden. Professional <span class="untangle-word" aria-label="untangler"><span aria-hidden="true"><span class="untangle-letter" style="--ux:1.1em;--uy:0.15em;--ur:-28deg;--ud:0ms">u</span><span class="untangle-letter" style="--ux:-0.8em;--uy:-0.22em;--ur:22deg;--ud:35ms">n</span><span class="untangle-letter" style="--ux:0.7em;--uy:0.3em;--ur:-35deg;--ud:70ms">t</span><span class="untangle-letter" style="--ux:-0.9em;--uy:-0.1em;--ur:30deg;--ud:105ms">a</span><span class="untangle-letter" style="--ux:0.5em;--uy:-0.28em;--ur:-20deg;--ud:140ms">n</span><span class="untangle-letter" style="--ux:-0.7em;--uy:0.22em;--ur:34deg;--ud:175ms">g</span><span class="untangle-letter" style="--ux:0.6em;--uy:-0.15em;--ur:-25deg;--ud:210ms">l</span><span class="untangle-letter" style="--ux:-0.6em;--uy:0.25em;--ur:20deg;--ud:245ms">e</span><span class="untangle-letter" style="--ux:-0.4em;--uy:-0.18em;--ur:-18deg;--ud:280ms">r</span></span></span>.</h2>
+      <h2>Hi, I’m Jayden. Professional <span class="untangle-word" role="img" aria-label="untangler"><svg viewBox="0 0 345 82" aria-hidden="true" focusable="false"><path class="untangle-wire" d="M 5 40 C 12 40 15 28 18 22 C 10 48 14 61 25 55 C 34 50 39 32 43 23 C 36 45 34 58 47 54 C 54 51 58 40 63 25 L 55 55 C 65 30 76 19 83 27 C 90 34 71 58 87 55 C 99 52 108 23 113 7 C 104 26 94 57 108 55 C 116 54 124 43 130 30 L 105 30 C 123 30 137 20 144 27 C 155 37 133 61 125 53 C 116 43 135 18 147 28 L 140 49 C 137 62 151 55 159 40 L 166 24 L 157 55 C 170 28 181 20 187 28 C 194 35 176 57 190 55 C 199 54 208 27 219 26 C 237 22 230 47 215 55 C 201 62 201 41 215 29 L 230 25 C 222 55 214 82 199 76 C 188 68 218 59 235 47 C 250 35 265 4 254 5 C 242 6 231 50 241 55 C 251 61 263 43 267 35 C 274 21 289 23 286 34 C 283 44 269 43 264 43 C 263 60 280 59 292 42 L 302 24 C 299 37 308 39 316 29 C 310 42 303 56 318 55 C 327 55 334 48 340 43" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>.</h2>
     </div>
     <div class="about-media"><div class="window about-reel"><div class="window-bar light"><div class="dots"><i></i><i></i><i></i></div><span>JAYDEN_IRL.MP4</span><b>×</b></div><video class="hero-showreel" autoplay muted loop playsinline preload="metadata" poster="/assets/images/clarity-irl-poster.jpg" aria-hidden="true"><source src="/assets/videos/clarity-irl-showreel.mp4" type="video/mp4"></video></div><div class="window portrait">
       <div class="window-bar light"><div class="dots"><i></i><i></i><i></i></div><span>meet_jayden.jpg</span><b>×</b></div>
@@ -839,7 +836,21 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 })();
 </script>
 <script>
-(()=>{const word=document.querySelector('.untangle-word');if(!word||!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){word.classList.add('is-untangling');observer.disconnect();}},{threshold:.65});observer.observe(word);})();
+(()=>{
+ const word=document.querySelector('.untangle-word'), wire=word?.querySelector('path');
+ if(!wire||!('IntersectionObserver' in window))return;
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ if(motion.matches)return;
+ const final=wire.getAttribute('d'), length=wire.getTotalLength(), count=420;
+ const points=Array.from({length:count},(_,i)=>wire.getPointAtLength(length*i/(count-1)));
+ const knot=points.map((p,i)=>{const t=i/(count-1), a=t*Math.PI*14;return {x:172+47*Math.sin(a)*Math.cos(a*.43)+22*Math.sin(a*1.7),y:40+25*Math.cos(a*.87)+9*Math.sin(a*1.9)}});
+ const draw=(mix)=>{wire.setAttribute('d',points.map((p,i)=>{const k=knot[i], x=k.x+(p.x-k.x)*mix,y=k.y+(p.y-k.y)*mix;return (i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)}).join(' '));};
+ draw(0);
+ let frame=0;
+ const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;observer.disconnect();let start;const animate=now=>{if(motion.matches){wire.setAttribute('d',final);return;}start??=now;const t=Math.min(1,Math.max(0,(now-start-300)/2600));const eased=t*t*(3-2*t);draw(eased);if(t<1)frame=requestAnimationFrame(animate);else wire.setAttribute('d',final);};frame=requestAnimationFrame(animate);},{threshold:.4});
+ observer.observe(word);
+ motion.addEventListener('change',()=>{if(motion.matches){observer.disconnect();cancelAnimationFrame(frame);wire.setAttribute('d',final);}});
+})();
 </script>
 </body>
 </html>
