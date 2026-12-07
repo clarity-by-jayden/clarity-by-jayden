@@ -515,6 +515,13 @@ body{background:var(--white)}
 @media(max-width:370px){
   .hero h1{font-size:10.9vw}
 }
+.newsletter-section{background:var(--violet);color:var(--white);padding-block:clamp(2.5rem,5vw,4.75rem)}
+.newsletter-inner{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.5rem 3rem;align-items:center}
+.newsletter-inner h2{font-size:clamp(2.5rem,5vw,5rem)}
+.newsletter-inner .eyebrow{color:var(--lavender);margin-bottom:.65rem}
+.newsletter-inner h2 + p{margin-top:.8rem}
+.newsletter-status{border-top:4px solid var(--teal);background:var(--lavender);color:var(--ink);padding:1.1rem 1.4rem}
+@media(max-width:760px){.newsletter-inner{grid-template-columns:minmax(0,1fr)}}
 </style>
   <script src="./nav.js" defer></script>
 </head>
@@ -660,6 +667,18 @@ body{background:var(--white)}
       </div>
     </section>
     
+    <section class="newsletter-section" id="newsletter" aria-labelledby="newsletter-title">
+      <div class="wrap newsletter-inner">
+        <div>
+          <p class="eyebrow">Vivian’s newsletter</p>
+          <h2 id="newsletter-title">The Conversation Continues</h2>
+          <p>Because the conversations that matter shouldn’t end.</p>
+        </div>
+        <!-- Replace this placeholder with the Constant Contact signup embed. -->
+        <p class="newsletter-status">Email signup coming soon.</p>
+      </div>
+    </section>
+
     <section class="cta" aria-labelledby="cta-title">
       <div class="wrap">
         <div><h2 id="cta-title">What does your audience need to talk about?</h2><p>Tell Vivian what you’re planning and what you want people to take away.</p></div>
