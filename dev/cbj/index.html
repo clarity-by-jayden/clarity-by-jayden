@@ -449,6 +449,7 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
 @media(min-width:1100px){.hero.shell-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:0;padding-top:38px;padding-bottom:48px;align-items:start;isolation:isolate}.hero-main{grid-column:1/4;grid-row:1/4;width:76%;justify-self:center;align-self:stretch;z-index:0;min-height:470px}.hero-main .hero-copy{padding:55px 24% 55px 24%;text-align:center;align-items:center;justify-content:center}.hero-main .hero-copy h1{font-size:clamp(36px,3.6vw,56px)}.hero-main .hero-copy .cta-stack{align-items:center}.hero-side{display:contents}.hero-side .search-card{grid-column:3;grid-row:1/3;width:clamp(240px,23vw,330px);justify-self:end;align-self:start;margin:0;z-index:2;transform:translateY(-12px)}.hero-side .labs-window{grid-column:1;grid-row:2/4;width:clamp(240px,23vw,330px);justify-self:start;align-self:end;margin:0;z-index:2;transform:translateY(12px)}.labs-window-body{padding:14px}.labs-window .hero-credential{gap:7px}.labs-window .hero-credential img{width:105px}.hero-main .hero-copy p{max-width:100%}}@media(min-width:901px) and (max-width:1099px){.hero.shell-grid{gap:18px}.hero-side{margin-left:0;padding:0;gap:18px}.hero-side .search-card,.hero-side .labs-window{margin:0}}
 @media(min-width:1100px){.hero.shell-grid{padding-top:48px;padding-bottom:58px}.hero-main{min-height:440px}.hero-main .hero-copy{padding:42px 21% 36px}.hero-main .hero-copy h1{font-size:clamp(32px,3.25vw,49px);text-wrap:balance}.hero-side .search-card{transform:translateY(-26px)}.hero-side .labs-window{transform:translateY(26px);box-shadow:6px 6px 0 var(--ink)}}
 .labs-window .hero-credential{margin:12px 0 0;padding:12px 0 0;border-bottom:0;border-top:1px solid #ffffff40}.labs-window .hero-labs{margin-top:0}
+.search-card li button,.search-card li .task-box{animation:none!important}.search-card li button{height:40px;min-height:40px;color:var(--ink);padding:3px 2px}.search-card li span{color:var(--ink)}.search-card .status-controls{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:0 16px 4px}.status-controls .status-hint{margin:0;font-size:10px}.status-sound{background:transparent;border:0;text-decoration:underline;color:var(--ink);font-size:10px;white-space:nowrap;cursor:pointer}.status-all{background:var(--lime);border:2px solid var(--ink);border-radius:4px;padding:2px 6px;font-weight:700;cursor:pointer;color:var(--ink)}@media(max-width:380px){.search-card li button{height:52px;min-height:52px}}
 </style>
 </head>
 <body>
@@ -491,40 +492,7 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
     <aside class="hero-side">
       <div class="window search-card">
         <div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span>change_the_status</span><b>×</b></div>
-        <div class="search-row"><span>See what clarity changes</span><b aria-hidden="true">✓</b></div>
-        <p class="status-hint">Watch the first one change, or tap to explore.</p>
-        <ul>
-          <li>
-            <button type="button" 
-              data-before="Work getting stuck in the gaps" 
-              data-after="Clearer processes for what happens next" 
-              aria-pressed="false" 
-              aria-label="Work getting stuck in the gaps: click to reveal the outcome">
-              <i class="task-box" aria-hidden="true"></i>
-              <span>Work getting stuck in the gaps</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" 
-              data-before="Information living in too many places" 
-              data-after="Connected systems and easier handovers" 
-              aria-pressed="false" 
-              aria-label="Information living in too many places: click to reveal the outcome">
-              <i class="task-box" aria-hidden="true"></i>
-              <span>Information living in too many places</span>
-            </button>
-          </li>
-          <li>
-            <button type="button" 
-              data-before="Manual work eating up time" 
-              data-after="Simpler processes with a clear payoff" 
-              aria-pressed="false" 
-              aria-label="Manual work eating up time: click to reveal the outcome">
-              <i class="task-box" aria-hidden="true"></i>
-              <span>Manual work eating up time</span>
-            </button>
-          </li>
-        </ul>
+        <div class="search-row"><span>See what clarity changes</span><button type="button" class="status-all" aria-label="Reveal all transformations" aria-pressed="false">✓</button></div><div class="status-controls"><p class="status-hint">Tap each challenge to reveal the change.</p><button type="button" class="status-sound" aria-label="Mute checklist sounds" aria-pressed="false">Sound on</button></div><ul><li><button type="button" data-before="Not knowing what to focus on" data-after="Clear direction and confident decisions" aria-pressed="false" aria-label="Not knowing what to focus on: tap to reveal the outcome"><i class="task-box" aria-hidden="true"></i><span>Not knowing what to focus on</span></button></li><li><button type="button" data-before="Work falling through the gaps" data-after="Clear processes and accountability" aria-pressed="false" aria-label="Work falling through the gaps: tap to reveal the outcome"><i class="task-box" aria-hidden="true"></i><span>Work falling through the gaps</span></button></li><li><button type="button" data-before="Disconnected tools and information" data-after="Systems that work together" aria-pressed="false" aria-label="Disconnected tools and information: tap to reveal the outcome"><i class="task-box" aria-hidden="true"></i><span>Disconnected tools and information</span></button></li><li><button type="button" data-before="Too busy to focus on growth" data-after="More time and space to grow" aria-pressed="false" aria-label="Too busy to focus on growth: tap to reveal the outcome"><i class="task-box" aria-hidden="true"></i><span>Too busy to focus on growth</span></button></li></ul>
       </div>
       <div class="window labs-window"><div class="window-bar light"><div class="dots"><i></i><i></i><i></i></div><span>CLARITY_LABS</span><b>×</b></div><div class="labs-window-body"><a class="hero-labs" href="https://claritybyjayden.online/clarity-labs/">
           <div class="hero-labs-title"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v7l-6 9a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-9V3M7 15h10"/></svg><strong>Clarity Labs</strong><span aria-hidden="true">↗</span></div>
@@ -673,6 +641,28 @@ document.querySelectorAll('.search-card').forEach((card) => {
   let isVisible = false;
   let userPaused = false;
   let firstChanged = false;
+  const all = card.querySelector('.status-all');
+  const sound = card.querySelector('.status-sound');
+  let muted = false, audio;
+  function chime(checked) {
+    if (muted) return;
+    try {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return;
+      audio ||= new Audio();
+      audio.resume().then(() => {
+        const t = audio.currentTime;
+        (checked ? [660, 880] : [520, 390]).forEach((freq,i) => {
+          const o=audio.createOscillator(), g=audio.createGain(), s=t+i*.075;
+          o.type='sine'; o.frequency.value=freq;
+          g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.055,s+.012);g.gain.exponentialRampToValueAtTime(.0001,s+.16);
+          o.connect(g);g.connect(audio.destination);o.start(s);o.stop(s+.17);
+        });
+      }).catch(()=>{});
+    } catch(e) {}
+  }
+  sound.addEventListener('click',()=>{muted=!muted;sound.textContent=muted?'Sound off':'Sound on';sound.setAttribute('aria-pressed',String(muted));sound.setAttribute('aria-label',muted?'Enable checklist sounds':'Mute checklist sounds');});
+  all.addEventListener('click',()=>{userPaused=true;stopLoop();const next=!items.every(i=>i.classList.contains('is-changed'));items.forEach(i=>setItem(i,next));chime(next);});
 
   function setItem(item, changed) {
     const button = item.querySelector('button');
@@ -683,6 +673,7 @@ document.querySelectorAll('.search-card').forEach((card) => {
     label.textContent = changed ? after : before;
     box.textContent = changed ? '✓' : '';
     item.classList.toggle('is-changed', changed);
+    const complete=items.every(i=>i.classList.contains('is-changed'));all.setAttribute('aria-pressed',String(complete));all.setAttribute('aria-label',complete?'Reset all transformations':'Reveal all transformations');
     button.setAttribute('aria-pressed', String(changed));
     button.setAttribute('aria-label', (changed ? after : before) + ': ' + (changed ? 'tap to reset' : 'tap to reveal the outcome'));
   }
@@ -717,7 +708,7 @@ document.querySelectorAll('.search-card').forEach((card) => {
       userPaused = true;
       stopLoop();
       if (item === firstItem) firstChanged = !item.classList.contains('is-changed');
-      setItem(item, !item.classList.contains('is-changed'));
+      const next=!item.classList.contains('is-changed');setItem(item,next);chime(next);
     });
   });
 
