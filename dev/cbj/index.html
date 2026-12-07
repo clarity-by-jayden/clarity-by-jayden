@@ -53,7 +53,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
   <!-- Preload hero assets in <head> for maximum speed -->
-  <link rel="preload" as="image" href="https://si4io.mjt.lu/img2/si4io/2572f955-1226-4819-a8cc-861db5f81030/content">
+  <link rel="preload" as="image" href="https://si4io.mjt.lu/img2/si4io/a2091767-b752-4ce4-8942-0cd8408059bf/content">
   <link rel="preload" as="image" href="https://si4io.mjt.lu/img2/si4io/a696417f-4f98-491b-b506-3bf080779b53/content">
   <link rel="preload" as="image" href="https://si4io.mjt.lu/img2/si4io/20bbf2d0-254e-4138-84e2-a06b4a00308a/content">
 
@@ -369,6 +369,33 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
   .search-card li button,.task-box{animation:none}
   .window.window-reveal{opacity:1;transform:none;transition:none}
 }
+
+/* Homepage remaster: editorial partnership and evidence */
+.offers .partner-copy{max-width:1100px;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,80px);align-items:center}
+.offers .partner-copy h2{margin:0;font-size:clamp(36px,4.5vw,62px)}
+.offers .partner-copy p{border-left:4px solid var(--purple);padding-left:24px}
+.offers .partnership-intro{margin:55px 0 24px}
+.partnership-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;list-style:none;padding:0;margin:0;position:relative}
+.partnership-track:before{content:"";position:absolute;top:22px;left:22px;right:22px;border-top:3px dashed var(--purple)}
+.partnership-track li{position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.track-number{display:grid;place-items:center;width:46px;height:46px;border:3px solid var(--ink);border-radius:50%;background:var(--lime);font-weight:900;margin-bottom:20px;z-index:1}
+.partnership-track h3{font-size:23px;margin:0 0 10px}
+.partnership-track p{font-size:15px;line-height:1.6;color:#665576;max-width:340px}
+.partnership-track a{margin-top:auto}
+.track-link{font-weight:800;text-decoration:underline;text-underline-offset:4px;padding:12px 0}
+.work-examples{background:var(--pink);border-block:3px solid var(--ink)}
+.work-examples h2{font-size:clamp(36px,4.2vw,58px);line-height:1.05;letter-spacing:-.04em;margin:12px 0 20px}
+.work-examples .section-heading>p{color:var(--ink)}
+.example-list{border-top:3px solid var(--ink)}
+.example-row{display:grid;grid-template-columns:.65fr 1.1fr 1fr;gap:24px;padding:28px 0;border-bottom:2px solid var(--ink);align-items:start}
+.example-row h3{font-size:22px;margin:0 0 8px}
+.example-row p{font-size:15px;line-height:1.6;margin:0}
+.example-row .tag{display:block;margin-bottom:8px;color:#5a2f8e}
+.example-result{border-left:3px solid var(--ink);padding-left:20px}
+.example-result strong{display:block;font:700 clamp(30px,4vw,52px)/1 Georgia,serif;margin-bottom:8px}
+@media(max-width:900px){.offers .partner-copy{grid-template-columns:1fr}.partnership-track{grid-template-columns:1fr;gap:30px;padding-left:0}.partnership-track:before{top:22px;bottom:22px;left:22px;right:auto;border-top:0;border-left:3px dashed var(--purple)}.partnership-track li{padding-left:66px;min-height:110px}.track-number{position:absolute;left:0;top:0}.example-row{grid-template-columns:1fr 1fr}.example-row>div:first-child{grid-column:1/-1}}
+@media(max-width:580px){.example-row{grid-template-columns:1fr;gap:16px}.example-row>div:first-child{grid-column:auto}.example-result{padding-left:14px}.offers .partner-copy p{padding-left:16px}}
+
 </style>
 </head>
 <body>
@@ -446,7 +473,7 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
       </div>
       <div class="window answer-card">
         <div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span>meet_jayden</span><b>×</b></div>
-        <img src="https://si4io.mjt.lu/img2/si4io/2572f955-1226-4819-a8cc-861db5f81030/content" alt="Jayden facilitating a workshop"/>
+        <img src="https://si4io.mjt.lu/img2/si4io/a2091767-b752-4ce4-8942-0cd8408059bf/content" alt="Jayden, founder of Clarity"/>
         <a class="meet-float" href="#about">Meet Jayden <span aria-hidden="true">↓</span></a>
       </div>
     </aside>
@@ -454,42 +481,23 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
 
   <section class="services section-block" id="services"><div class="section-heading"><div><h2>Less friction. More room to grow.</h2></div><p>When everyday work gets in the way of running your business, I help you find the cause and make practical improvements.</p></div><div class="service-grid"><article class="window service-card"><div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span>improvement_01</span><b>×</b></div><div><span class="number">01</span><h3>Save time</h3><p>Automate repetitive admin, simplify workflows and make handovers easier.</p></div></article><article class="window service-card"><div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span>improvement_02</span><b>×</b></div><div><span class="number">02</span><h3>Get organised</h3><p>Connect your tools, build useful dashboards and make information easier to find.</p></div></article><article class="window service-card"><div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span>improvement_03</span><b>×</b></div><div><span class="number">03</span><h3>Grow with purpose</h3><p>Improve customer journeys, websites and marketing workflows so opportunities are easier to act on.</p></div></article></div></section>
 
-  <section class="offers section-block" id="offers"><div class="partner-copy"><h2>A thought partner. Not just an extra pair of hands.</h2><p>I challenge assumptions, help you decide what matters most and turn those decisions into action. I want you to stay because I keep adding value, not because you depend on me.</p></div><h3 class="partnership-intro">Start with a conversation. Build a partnership.</h3><div class="service-grid"><article class="window service-card"><div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span>step_01</span><b>×</b></div><div><span class="number">01</span><h3>Chemistry Call</h3><p>A free 20-minute conversation to understand your goals and see if we are a good fit. No pressure or obligation.</p><a class="chunky lime-button" href="https://calendar.notion.so/meet/jayden-cooke/clarity20" target="_blank" rel="noopener noreferrer">Book a free Chemistry Call <span>↗</span></a></div></article><article class="window service-card"><div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span>step_02</span><b>×</b></div><div><span class="number">02</span><h3>Clarity Session + Blueprint</h3><p>A paid deep dive into your business, with a prioritised action plan and recommendations you can use independently.</p><a href="https://buy.stripe.com/aFadRa0iSb2E8HIaoc73G02" target="_blank" rel="noopener noreferrer">Book a Clarity Session ↗</a></div></article><article class="window service-card"><div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span>step_03</span><b>×</b></div><div><span class="number">03</span><h3>Ongoing partnership</h3><p>We agree the right scope of support, put improvements into practice and revisit priorities as your business evolves. Your client portal gives you visibility of tasks, time and invoices.</p></div></article></div><p class="pricing-note">Your Blueprint is yours to use. Ongoing support is optional and scoped together.</p></section><section class="services section-block" id="approach">
-    <div class="section-heading">
-      <div><h2>See the work through three connected lenses.</h2></div>
-      <p>Every piece of work is shaped by a process, supported by a platform and experienced as a pathway. Friction appears when those three do not line up.</p>
-    </div>
-    <div class="service-grid">
-      <article class="window service-card">
-        <div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span>process</span><b>×</b></div>
-        <div>
-          <span class="number">01</span>
-          <h3>Process</h3>
-          <p>How the work gets done. SOPs, workflows, handovers, rules and repeatable ways of working that turn messy knowledge into something usable.</p>
-          <b class="corner">↗</b>
-        </div>
-      </article>
-      <article class="window service-card">
-        <div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span>platform</span><b>×</b></div>
-        <div>
-          <span class="number">02</span>
-          <h3>Platform</h3>
-          <p>Where the work and information live. The tools, apps, databases and workspaces that support the process.</p>
-          <b class="corner">↗</b>
-        </div>
-      </article>
-      <article class="window service-card">
-        <div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span>pathway</span><b>×</b></div>
-        <div>
-          <span class="number">03</span>
-          <h3>Pathway</h3>
-          <p>What the customer or team experiences as the work moves through the business. The journey created when process and platform meet in real life.</p>
-          <b class="corner">↗</b>
-        </div>
-      </article>
-    </div>
-    <p class="framework-note">The 3Ps are not separate problem categories. Clarity looks at how they work together, where the connections break down and what needs to become clearer first.</p>
-  </section>
+  <section class="offers section-block" id="offers">
+  <div class="partner-copy"><h2>A thought partner. Not just an extra pair of hands.</h2><p>I challenge assumptions, help you decide what matters most and turn those decisions into action. I want you to stay because I keep adding value, not because you depend on me.</p></div>
+  <h3 class="partnership-intro">Start with a conversation. Build a partnership.</h3>
+  <ol class="partnership-track">
+    <li><span class="track-number" aria-hidden="true">01</span><h3>Chemistry Call</h3><p>A free 20-minute conversation to understand your goals and see if we are a good fit. No pressure or obligation.</p><a class="chunky lime-button" href="https://calendar.notion.so/meet/jayden-cooke/clarity20" target="_blank" rel="noopener noreferrer">Book a free Chemistry Call <span>↗</span></a></li>
+    <li><span class="track-number" aria-hidden="true">02</span><h3>Clarity Session + Blueprint</h3><p>A paid deep dive into your business, with a prioritised action plan and recommendations you can use independently.</p><a class="track-link" href="https://buy.stripe.com/aFadRa0iSb2E8HIaoc73G02" target="_blank" rel="noopener noreferrer">Book a Clarity Session ↗</a></li>
+    <li><span class="track-number" aria-hidden="true">03</span><h3>Ongoing partnership</h3><p>We agree the right scope of support, put improvements into practice and revisit priorities as your business evolves. Your client portal gives you visibility of tasks, time and invoices.</p></li>
+  </ol>
+  <p class="pricing-note">Your Blueprint is yours to use. Ongoing support is optional and scoped together.</p>
+</section>
+<section class="work-examples section-block" id="approach">
+  <div class="section-heading"><div><p class="tag">Clarity in practice</p><h2>Real work. Practical improvements.</h2></div><p>From marketing journeys to connected systems, here's what working together can look like.</p></div>
+  <div class="example-list">
+    <article class="example-row"><div><span class="tag">Marketing workflows</span><h3>Painting with Nicola</h3></div><div><span class="tag">The work</span><p>Built a Christmas lead magnet with automated daily emails and downloadable painting resources.</p></div><div class="example-result"><span class="tag">What changed</span><p>New subscribers can receive the 12-day series automatically, starting when they join.</p></div></article>
+    <article class="example-row"><div><span class="tag">Connected systems</span><h3>Clarity by Jayden</h3></div><div><span class="tag">The work</span><p>Connected Google Analytics to Notion to bring website performance data into a working dashboard.</p></div><div class="example-result"><span class="tag">What changed</span><p>Campaign, landing page, device and geographic performance can be explored in one workspace.</p></div></article>
+  </div>
+</section>
 
   <aside class="principles" aria-label="Clarity principles">
     <span>Clarity before action.</span><i>✦</i><span>Purpose before process.</span><i>✦</i><span>People before tools.</span>
