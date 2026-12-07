@@ -854,11 +854,31 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
  wire.setAttribute('d',d);highlight.setAttribute('d',d);
  const head=progress*110-5;highlight.setAttribute('stroke-dasharray','8 92');highlight.setAttribute('stroke-dashoffset',String(-head));highlight.setAttribute('opacity',String(.85*Math.sin(Math.PI*progress)));
  };
- draw(0);let frame=0;
- const finish=()=>{wire.setAttribute('d',final);highlight.remove();};
- const observer=new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;observer.disconnect();let start;const animate=now=>{if(motion.matches){finish();return;}start??=now;const elapsed=now-start;draw(elapsed);if(elapsed<3900)frame=requestAnimationFrame(animate);else finish();};frame=requestAnimationFrame(animate);},{threshold:.4});
+ draw(0);
+ let frame=0,visible=false,elapsed=0,last=null,finished=false;
+ const reset=()=>{wire.setAttribute('d',final);highlight.setAttribute('d',final);highlight.setAttribute('opacity','0');};
+ const idle=(time)=>{
+ const phase=(time%10000)/10000;
+ const d=points.map((p,i)=>{const u=i/(count-1), envelope=Math.sin(Math.PI*u),dy=1.15*envelope*Math.sin(time/1100+u*Math.PI*2);return (i?'L':'M')+p.x.toFixed(2)+' '+(p.y+dy).toFixed(2);}).join(' ');
+ wire.setAttribute('d',d);highlight.setAttribute('d',d);
+ const sweep=clamp((phase-.68)/.28);
+ highlight.setAttribute('stroke-dasharray','6 94');
+ highlight.setAttribute('stroke-dashoffset',String(6-112*sweep));
+ highlight.setAttribute('opacity',String(.65*Math.sin(Math.PI*sweep)));
+ };
+ const stop=()=>{cancelAnimationFrame(frame);frame=0;last=null;};
+ const tick=now=>{
+ frame=0;if(!visible||document.hidden||motion.matches)return;
+ if(last!==null)elapsed+=Math.min(now-last,100);last=now;
+ if(elapsed<3900&&!finished)draw(elapsed);
+ else {if(!finished){finished=true;reset();}idle(Math.max(0,elapsed-3900));}
+ frame=requestAnimationFrame(tick);
+ };
+ const sync=()=>{if(visible&&!document.hidden&&!motion.matches){if(!frame)frame=requestAnimationFrame(tick);}else stop();};
+ const observer=new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);sync();},{threshold:.15});
  observer.observe(word);
- motion.addEventListener('change',()=>{if(motion.matches){observer.disconnect();cancelAnimationFrame(frame);finish();}});
+ document.addEventListener('visibilitychange',sync);
+ motion.addEventListener('change',()=>{if(motion.matches){stop();finished=true;elapsed=Math.max(elapsed,3900);reset();}else sync();});
 })();
 </script>
 </body>
