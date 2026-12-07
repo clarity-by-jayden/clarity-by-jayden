@@ -420,6 +420,17 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
 @media(max-width:900px){.hero.shell-grid{grid-template-columns:1fr}.hero-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.hero-side .answer-card{order:0}.case-feature{grid-template-columns:1fr}}
 @media(max-width:580px){.hero-side{display:flex;flex-direction:column}.hero-side>*{width:100%}.hero-side .answer-card{order:-1}.hero-main .hero-copy{display:block}}
 
+
+/* Compact hero: portrait never determines the section height */
+.hero.shell-grid{grid-template-columns:minmax(0,1.42fr) minmax(0,.78fr);align-items:stretch}
+.hero-main .hero-copy{display:block;flex:initial}
+.hero-side{display:flex;flex-direction:column;height:auto;gap:18px}
+.hero-side .answer-card{order:0;flex:1 0 auto;height:auto;min-height:0;background:var(--cream)}
+.hero-side .answer-card>img{display:block;width:100%;height:clamp(200px,21vw,300px);max-height:300px;flex:none;object-fit:contain;object-position:center;aspect-ratio:auto;background:#e8d6c0}
+.hero-side .search-card{flex:none}
+@media(max-width:900px){.hero.shell-grid{grid-template-columns:1fr}.hero-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.hero-side .answer-card>img{height:240px}}
+@media(max-width:580px){.hero-side{display:flex;flex-direction:column}.hero-side .answer-card{order:0}.hero-side .answer-card>img{height:260px}}
+
 </style>
 </head>
 <body>
@@ -515,13 +526,7 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
   </ol>
   <p class="pricing-note">Your Blueprint is yours to use. Ongoing support is optional and scoped together.</p>
 </section>
-<section class="work-examples section-block" id="approach">
-  <div class="section-heading"><div><p class="tag">Clarity in practice</p><h2>Good ideas deserve better systems.</h2></div><p>Here's how I help turn ideas into something that actually works.</p></div>
-  <article class="case-feature">
-    <div class="case-copy"><p class="tag">Painting with Nicola · Marketing automation</p><h3>From a Christmas campaign to an ongoing customer journey.</h3><p>We turned a seasonal painting challenge into an automated experience. Whenever someone signs up, they receive their own sequence of daily painting resources, without Nicola having to send each email manually.</p></div>
-    <div class="window case-visual"><div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span>customer_journey</span><b>×</b></div><div class="case-screen"><div class="case-node">New subscriber <span>✓</span></div><div class="case-connector" aria-hidden="true">↓</div><div class="case-node">Welcome email <span>✓</span></div><div class="case-connector" aria-hidden="true">↓</div><div class="case-node case-accent">12 daily painting resources <span>↻</span></div><p class="case-caption">Illustration of the automated workflow</p></div></div>
-  </article>
-</section>
+
 
   <aside class="principles" aria-label="Clarity principles">
     <span>Clarity before action.</span><i>✦</i><span>Purpose before process.</span><i>✦</i><span>People before tools.</span>
