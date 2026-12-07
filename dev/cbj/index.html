@@ -403,7 +403,7 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
 .hero-main .hero-copy{flex:1;display:flex;flex-direction:column;justify-content:center}
 .hero-side{height:auto;display:flex;flex-direction:column}
 .hero-side .answer-card{order:-1;flex:none;height:auto;min-height:0;background:var(--cream);overflow:visible}
-.hero-side .answer-card>img{display:block;flex:none;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;border-radius:0 0 9px 9px}
+.hero-side .answer-card>:is(img,video){display:block;flex:none;width:100%;height:auto;max-height:none;aspect-ratio:auto;object-fit:contain;object-position:center;border-radius:0 0 9px 9px}
 .hero-side .search-card{flex:none}
 .work-examples{background:var(--cream);border-block:3px solid var(--ink)}
 .work-examples .section-heading>p{color:var(--ink)}
@@ -426,12 +426,12 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
 .hero-main .hero-copy{display:block;flex:initial}
 .hero-side{display:flex;flex-direction:column;height:auto;gap:18px}
 .hero-side .answer-card{order:0;flex:1 0 auto;height:auto;min-height:0;background:var(--cream)}
-.hero-side .answer-card>img{display:block;width:100%;height:clamp(200px,21vw,300px);max-height:300px;flex:none;object-fit:contain;object-position:center;aspect-ratio:auto;background:#e8d6c0}
+.hero-side .answer-card>:is(img,video){display:block;width:100%;height:clamp(200px,21vw,300px);max-height:300px;flex:none;object-fit:contain;object-position:center;aspect-ratio:auto;background:#e8d6c0}
 .hero-side .search-card{flex:none}
-@media(max-width:900px){.hero.shell-grid{grid-template-columns:1fr}.hero-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.hero-side .answer-card>img{height:240px}}
-@media(max-width:580px){.hero-side{display:flex;flex-direction:column}.hero-side .answer-card{order:0}.hero-side .answer-card>img{height:260px}}
+@media(max-width:900px){.hero.shell-grid{grid-template-columns:1fr}.hero-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.hero-side .answer-card>:is(img,video){height:240px}}
+@media(max-width:580px){.hero-side{display:flex;flex-direction:column}.hero-side .answer-card{order:0}.hero-side .answer-card>:is(img,video){height:260px}}
 
- .hero-side .answer-card>img{object-fit:cover;object-position:center 25%;background:var(--cream)}
+ .hero-side .answer-card>:is(img,video){object-fit:cover;object-position:center 25%;background:var(--cream)}
 
 /* About portrait: square crop anchored toward the head and shoulders. */
 .about .portrait img{display:block;width:100%;height:auto;aspect-ratio:1 / 1;object-fit:cover;object-position:50% 15%;}
@@ -517,7 +517,7 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
       </div>
       <a class="window answer-card hero-about-link" href="#about" aria-label="Meet Jayden — jump to About">
         <div class="window-bar"><div class="dots"><i></i><i></i><i></i></div><span>JAYDEN_IRL</span><b>×</b></div>
-        <img src="https://si4io.mjt.lu/img2/si4io/2572f955-1226-4819-a8cc-861db5f81030/content" alt="Jayden, founder of Clarity"/>
+        <video class="hero-showreel" autoplay muted loop playsinline preload="metadata" poster="/assets/images/clarity-irl-poster.jpg" aria-hidden="true"><source src="/assets/videos/clarity-irl-showreel.mp4" type="video/mp4"></video>
         </a>
     </aside>
   </section>
@@ -816,6 +816,19 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     setConsent({ analytics: false, ts: new Date().toISOString() });
     banner.style.display = 'none';
   });
+})();
+</script>
+<script>
+(() => {
+  const video = document.querySelector('.hero-showreel');
+  if (!video) return;
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const sync = () => {
+    if (motion.matches) { video.autoplay = false; video.pause(); }
+    else { video.autoplay = true; video.play().catch(() => {}); }
+  };
+  sync();
+  motion.addEventListener('change', sync);
 })();
 </script>
 </body>
