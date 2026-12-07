@@ -450,6 +450,12 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
 @media(min-width:1100px){.hero.shell-grid{padding-top:48px;padding-bottom:58px}.hero-main{min-height:440px}.hero-main .hero-copy{padding:42px 21% 36px}.hero-main .hero-copy h1{font-size:clamp(32px,3.25vw,49px);text-wrap:balance}.hero-side .search-card{transform:translateY(-26px)}.hero-side .labs-window{transform:translateY(26px);box-shadow:6px 6px 0 var(--ink)}}
 .labs-window .hero-credential{margin:12px 0 0;padding:12px 0 0;border-bottom:0;border-top:1px solid #ffffff40}.labs-window .hero-labs{margin-top:0}
 .search-card li button,.search-card li .task-box{animation:none!important}.search-card li button{height:40px;min-height:40px;color:var(--ink);padding:3px 2px}.search-card li span{color:var(--ink)}.search-card .status-controls{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:0 16px 4px}.status-controls .status-hint{margin:0;font-size:10px}.status-sound{background:transparent;border:0;text-decoration:underline;color:var(--ink);font-size:10px;white-space:nowrap;cursor:pointer}.status-all{background:var(--lime);border:2px solid var(--ink);border-radius:4px;padding:2px 6px;font-weight:700;cursor:pointer;color:var(--ink)}@media(max-width:380px){.search-card li button{height:52px;min-height:52px}}
+/* About: a one-time visual untangling, without changing layout. */
+.untangle-word{display:inline-block;white-space:nowrap}
+.untangle-letter{display:inline-block;transform-origin:center;transform:none}
+.untangle-word.is-untangling .untangle-letter{animation:clarity-untangle 1150ms cubic-bezier(.22,.75,.25,1) var(--ud) both}
+@keyframes clarity-untangle{0%{transform:translate(var(--ux),var(--uy)) rotate(var(--ur))}22%{transform:translate(calc(var(--ux)*.8),calc(var(--uy)*.8)) rotate(calc(var(--ur)*.8))}100%{transform:translate(0,0) rotate(0)}}
+@media(prefers-reduced-motion:reduce){.untangle-word.is-untangling .untangle-letter{animation:none}}
 </style>
 </head>
 <body>
@@ -510,7 +516,7 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
   <h3 class="partnership-intro">Start with a conversation. Build a partnership.</h3>
   <ol class="partnership-track">
     <li><span class="track-number" aria-hidden="true">01</span><h3>Chemistry Call</h3><p>A free 20-minute conversation to understand your goals and see if we are a good fit. No pressure or obligation.</p><a class="chunky lime-button" href="https://calendar.notion.so/meet/jayden-cooke/clarity20" target="_blank" rel="noopener noreferrer">Book a free Chemistry Call <span>↗</span></a></li>
-    <li><span class="track-number" aria-hidden="true">02</span><h3>Clarity Session + Blueprint</h3><p>A deep dive into your business, with a prioritised action plan and recommendations you can use independently.</p><a class="track-link" href="https://buy.stripe.com/aFadRa0iSb2E8HIaoc73G02" target="_blank" rel="noopener noreferrer">Book a Clarity Session ↗</a></li>
+    <li><span class="track-number" aria-hidden="true">02</span><h3>Clarity Session + Blueprint</h3><p>A paid deep dive into your business, with a prioritised action plan and recommendations you can use independently.</p><a class="track-link" href="https://buy.stripe.com/aFadRa0iSb2E8HIaoc73G02" target="_blank" rel="noopener noreferrer">Book a Clarity Session ↗</a></li>
     <li><span class="track-number" aria-hidden="true">03</span><h3>Ongoing partnership</h3><p>We agree the right scope of support, put improvements into practice and revisit priorities as your business evolves. Your client portal gives you visibility of tasks, time and invoices.</p></li>
   </ol>
   <p class="pricing-note">Your Blueprint is yours to use. Ongoing support is optional and scoped together.</p>
@@ -524,7 +530,7 @@ footer{background:var(--cream);border-top:3px solid;padding:32px 6vw 22px;displa
   <section class="about section-block" id="about">
     <div class="about-heading">
       
-      <h2>Hi, I’m Jayden. Professional untangler.</h2>
+      <h2>Hi, I’m Jayden. Professional <span class="untangle-word" aria-label="untangler"><span aria-hidden="true"><span class="untangle-letter" style="--ux:1.1em;--uy:0.15em;--ur:-28deg;--ud:0ms">u</span><span class="untangle-letter" style="--ux:-0.8em;--uy:-0.22em;--ur:22deg;--ud:35ms">n</span><span class="untangle-letter" style="--ux:0.7em;--uy:0.3em;--ur:-35deg;--ud:70ms">t</span><span class="untangle-letter" style="--ux:-0.9em;--uy:-0.1em;--ur:30deg;--ud:105ms">a</span><span class="untangle-letter" style="--ux:0.5em;--uy:-0.28em;--ur:-20deg;--ud:140ms">n</span><span class="untangle-letter" style="--ux:-0.7em;--uy:0.22em;--ur:34deg;--ud:175ms">g</span><span class="untangle-letter" style="--ux:0.6em;--uy:-0.15em;--ur:-25deg;--ud:210ms">l</span><span class="untangle-letter" style="--ux:-0.6em;--uy:0.25em;--ur:20deg;--ud:245ms">e</span><span class="untangle-letter" style="--ux:-0.4em;--uy:-0.18em;--ur:-18deg;--ud:280ms">r</span></span></span>.</h2>
     </div>
     <div class="about-media"><div class="window about-reel"><div class="window-bar light"><div class="dots"><i></i><i></i><i></i></div><span>JAYDEN_IRL.MP4</span><b>×</b></div><video class="hero-showreel" autoplay muted loop playsinline preload="metadata" poster="/assets/images/clarity-irl-poster.jpg" aria-hidden="true"><source src="/assets/videos/clarity-irl-showreel.mp4" type="video/mp4"></video></div><div class="window portrait">
       <div class="window-bar light"><div class="dots"><i></i><i></i><i></i></div><span>meet_jayden.jpg</span><b>×</b></div>
@@ -831,6 +837,9 @@ if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   sync();
   motion.addEventListener('change', sync);
 })();
+</script>
+<script>
+(()=>{const word=document.querySelector('.untangle-word');if(!word||!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){word.classList.add('is-untangling');observer.disconnect();}},{threshold:.65});observer.observe(word);})();
 </script>
 </body>
 </html>
