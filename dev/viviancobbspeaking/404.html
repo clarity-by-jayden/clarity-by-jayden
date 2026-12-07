@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Page not found | Vivian Cobb Speaking</title>
+  <style>
+    :root {
+      --ink: #1C3B4A;
+      --teal: #1B9AA3;
+      --violet: #7F2D87;
+      --lavender: #D8C1E8;
+      --rose: #E7A2A6;
+      --magenta: #8F0E85;
+      --white: #fff;
+      --serif: "DM Serif", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--lavender); color: var(--ink); font: 1.125rem/1.55 var(--sans); }
+    .wrap { width: min(100% - 3rem, 80rem); margin-inline: auto; }
+    .site-header { background: var(--white); }
+    .site-header .wrap { display: flex; align-items: center; min-height: 5rem; }
+    .brand { color: var(--violet); font: 1.65rem/1.2 var(--serif); text-decoration: none; }
+    main {
+      display: grid;
+      align-items: center;
+      min-height: min(37rem, 75svh);
+      padding-block: clamp(3rem, 8vw, 7rem);
+      background: var(--violet);
+      color: var(--white);
+    }
+    h1 { max-width: 13ch; margin: 0; font: 400 clamp(2.65rem, 8vw, 6.6rem)/1 var(--serif); letter-spacing: -.045em; }
+    .code { margin: 0 0 .85rem; color: var(--rose); font-weight: 700; }
+    .description { max-width: 42ch; margin: 1.25rem 0 1.75rem; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      min-height: 3.25rem;
+      padding: .65rem 1.35rem;
+      background: var(--lavender);
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .button:hover { background: var(--white); }
+    a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
+    main a:focus-visible { outline-color: var(--white); }
+    .divider { height: .625rem; background: linear-gradient(90deg, var(--teal) 0 48%, var(--lavender) 48% 76%, var(--magenta) 76%); }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap"><a class="brand" href="/" data-home>Vivian Cobb Speaking</a></div>
+  </header>
+  <main aria-labelledby="page-title">
+    <div class="wrap">
+      <p class="code">404</p>
+      <h1 id="page-title">Page not found</h1>
+      <p class="description">This page may have moved. You can find Vivian’s speaking, workshops, and booking information from the homepage.</p>
+      <a class="button" href="/" data-home>Back to homepage</a>
+    </div>
+  </main>
+  <div class="divider" aria-hidden="true"></div>
+  <script>
+    // Keep homepage links inside Vivian's preview while it lives under the shared site.
+    const previewPath = window.location.pathname.match(/^\/.*?\bdev\/viviancobbspeaking\//i);
+    const previewHome = window.location.protocol === 'file:' ? './index.html' : previewPath?.[0];
+
+    if (previewHome) {
+      document.querySelectorAll('[data-home]').forEach((link) => {
+        link.href = previewHome;
+      });
+    }
+  </script>
+</body>
+</html>
