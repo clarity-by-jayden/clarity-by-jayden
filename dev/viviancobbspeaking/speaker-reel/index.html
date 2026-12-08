@@ -101,12 +101,7 @@ ul{padding-left:1.25em}
 .reel-intro video{position:absolute;inset:0;object-fit:cover;opacity:.72}
 .reel-play{position:relative;display:inline-flex;align-items:center;gap:.65rem;box-shadow:0 .25rem 1rem #1c3b4a80;cursor:pointer}
 .reel-play::before{content:"";width:0;height:0;border-block:.42rem solid transparent;border-left:.65rem solid currentColor}
-.reel-preview-toggle{position:absolute;right:.65rem;bottom:.65rem;padding:.35rem .65rem;background:var(--ink);color:var(--white);border:1px solid var(--lavender);font:inherit;font-size:.85rem;cursor:pointer}
 .reel-player button:focus-visible,.reel-player video:focus-visible{outline:3px solid var(--lavender);outline-offset:3px}
-.reel-progress{position:absolute;inset:-.25rem;width:calc(100% + .5rem);height:calc(100% + .5rem);overflow:visible;pointer-events:none}
-.reel-progress rect{fill:none;stroke-width:3;vector-effect:non-scaling-stroke}
-.reel-progress-track{stroke:var(--lavender);opacity:.65}
-.reel-progress-value{stroke:var(--rose);stroke-dasharray:0 100}
 .reel-error{margin:.8rem;color:var(--white)}
 .reel-links{background:var(--lavender);padding-block:1.25rem}
 @media(max-width:900px){.wrap{width:calc(100% - 2.5rem)}.reel-layout{grid-template-columns:1fr}.reel-copy h1 em{display:inline}.reel-player{margin-right:.55rem}}
@@ -139,12 +134,7 @@ ul{padding-left:1.25em}
             <div class="reel-intro" id="reel-intro" hidden>
               <video id="reel-preview" muted loop playsinline preload="none" poster="assets/stage-poster.webp" aria-hidden="true"></video>
               <button class="button light reel-play" id="reel-play" type="button">Play speaker reel</button>
-              <button class="reel-preview-toggle" id="reel-preview-toggle" type="button" hidden>Pause preview</button>
             </div>
-            <svg class="reel-progress" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              <rect class="reel-progress-track" x="0" y="0" width="100" height="100"/>
-              <rect class="reel-progress-value" id="reel-progress-value" x="0" y="0" width="100" height="100" pathLength="100"/>
-            </svg>
           </div>
           <p class="reel-error" id="reel-error" hidden>The player couldn’t load. <a href="assets/2026-sizzle-reel.mp4">Open the speaker reel directly</a>.</p>
         </div>
@@ -165,8 +155,6 @@ ul{padding-left:1.25em}
     const intro = document.getElementById('reel-intro');
     const preview = document.getElementById('reel-preview');
     const play = document.getElementById('reel-play');
-    const previewToggle = document.getElementById('reel-preview-toggle');
-    const progress = document.getElementById('reel-progress-value');
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     intro.hidden = false;
@@ -175,12 +163,7 @@ ul{padding-left:1.25em}
       if (intro.hidden || reduceMotion.matches) return;
       if (!preview.getAttribute('src')) preview.src = 'assets/stage-preview.mp4';
       preview.play().then(() => {
-        if (!intro.hidden && !reduceMotion.matches) {
-          previewToggle.textContent = 'Pause preview';
-          previewToggle.hidden = false;
-        } else {
-          preview.pause();
-        }
+        if (intro.hidden || reduceMotion.matches) preview.pause();
       }).catch(() => {});
     }
 
@@ -189,19 +172,9 @@ ul{padding-left:1.25em}
       if (reduceMotion.matches) {
         preview.pause();
         preview.hidden = true;
-        previewToggle.hidden = true;
       } else {
         preview.hidden = false;
         startPreview();
-      }
-    });
-
-    previewToggle.addEventListener('click', () => {
-      if (preview.paused) {
-        startPreview();
-      } else {
-        preview.pause();
-        previewToggle.textContent = 'Resume preview';
       }
     });
 
@@ -211,17 +184,6 @@ ul{padding-left:1.25em}
       reel.focus();
       reel.play().catch(() => {});
     });
-
-    function updateProgress() {
-      const percent = Number.isFinite(reel.duration) && reel.duration > 0
-        ? Math.min(100, 100 * reel.currentTime / reel.duration)
-        : 0;
-      progress.style.strokeDasharray = percent + ' 100';
-    }
-
-    for (const event of ['timeupdate', 'durationchange', 'seeking', 'ended']) {
-      reel.addEventListener(event, updateProgress);
-    }
 
     reel.addEventListener('error', () => {
       preview.pause();
