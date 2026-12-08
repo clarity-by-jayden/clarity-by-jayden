@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Speaker Reel | Vivian Cobb Speaking</title>
+<style>
+:root{--ink:#1c3b4a;--violet:#7f2d87;--lavender:#d8c1e8;--teal:#1b9aa3}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:1.125rem/1.6 "DM Sans",Arial,sans-serif}
+.wrap{width:min(100% - 2.5rem,72rem);margin-inline:auto}
+header .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem 1.5rem;padding-block:1.15rem}
+a{color:inherit}
+header{border-bottom:4px solid var(--teal)}
+.brand{font:1.55rem Georgia,serif;text-decoration:none}
+.hero{background:var(--violet);color:#fff;padding-block:clamp(2.5rem,7vw,5rem)}
+h1{font:400 clamp(3rem,8vw,6.25rem)/1 "DM Serif",Georgia,serif;letter-spacing:-.04em;margin:0}
+.hero p{margin:.8rem 0 0}
+.reel{padding-block:clamp(2rem,6vw,4.5rem)}
+video{display:block;width:100%;max-height:70vh;background:var(--ink);aspect-ratio:16/9}
+video[hidden]{display:none}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;margin-top:1.25rem}
+.button{display:inline-flex;align-items:center;min-height:3.15rem;padding:.55rem 1.15rem;background:var(--violet);color:#fff;text-decoration:none;font-weight:700}
+.button:hover{background:var(--ink)}
+a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="../index.html">Vivian Cobb Speaking</a><a href="../speaking/index.html">Speaking</a></div></header>
+<main>
+  <div class="hero"><div class="wrap"><h1>See Vivian on stage</h1><p>Vivian Cobb’s 2026 speaker reel</p></div></div>
+  <section class="wrap reel" aria-label="Speaker reel">
+    <video id="reel" controls playsinline preload="none" aria-label="Vivian Cobb’s speaker reel" hidden></video>
+    <div class="actions">
+      <a href="https://drive.google.com/file/d/1n3_naDXVNBZkon-iBHOjKOH2hcGLvfmI/view">Watch the reel in Google Drive</a>
+      <a class="button" href="../contact/index.html">Book Vivian</a>
+    </div>
+  </section>
+</main>
+<script>
+  const reel = document.getElementById('reel');
+  const source = new URL('assets/2026-sizzle-reel.mp4', window.location.href);
+  function hideUnavailableReel() { reel.hidden = true; }
+
+  reel.addEventListener('error', hideUnavailableReel);
+  if (window.location.protocol === 'file:') {
+    reel.src = source.href;
+    reel.preload = 'metadata';
+    reel.hidden = false;
+  } else {
+    fetch(source, { method: 'HEAD' }).then((response) => {
+      if (response.ok && response.headers.get('content-type')?.startsWith('video/')) {
+        reel.src = source.href;
+        reel.hidden = false;
+      }
+    }).catch(hideUnavailableReel);
+  }
+</script>
+</body>
+</html>
