@@ -527,6 +527,28 @@ body{background:var(--white)}
 @media(max-width:760px){.newsletter-inner{grid-template-columns:minmax(0,1fr)}}
 </style>
   <script src="./nav.js" defer></script>
+<style id="overlapping-logo-trial">
+.site-header{position:sticky;top:0;z-index:15;--logo-progress:0}
+.site-header .header-inner{position:relative;min-height:94px;padding-left:310px}
+.site-header .brand{position:absolute;left:-12px;top:8px;width:calc(292px - 159px * var(--logo-progress));padding:12px;background:var(--white);line-height:0;transform-origin:top left}
+.site-header .brand img{display:block;width:100%;height:auto}
+.site-header .nav{margin-left:auto}
+.hero .hero-copy{padding-top:max(6rem,6vw)}
+@media(max-width:1100px){
+ .site-header .header-inner{padding-left:210px;min-height:82px}
+ .site-header .brand{width:calc(224px - 91px * var(--logo-progress))}
+ .site-header .nav{gap:1rem}
+ .site-header .nav a{font-size:.95rem}
+}
+@media(max-width:850px){
+ .site-header .header-inner{min-height:76px;padding-left:185px}
+ .site-header .brand{top:4px;left:-10px;padding:10px;width:calc(190px - 70px * var(--logo-progress))}
+ .site-header .mobile-nav{margin-left:auto}
+ .site-header .mobile-nav nav{left:calc(-1 * (100vw - 100%) / 2);right:calc(-1 * (100vw - 100%) / 2)}
+ .hero .hero-copy{padding-top:4.5rem}
+}
+@media(prefers-reduced-motion:reduce){.site-header{--logo-progress:1!important}}
+</style>
 </head>
 <body id="top">
   <a class="button skip" href="#main">Skip to content</a>
@@ -814,5 +836,24 @@ if ('IntersectionObserver' in window) {
   document.addEventListener('visibilitychange', updateStagePlayback);
 }
 </script>
+<script id="overlapping-logo-scroll">
+(() => {
+ const header = document.querySelector('.site-header');
+ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+ let queued = false;
+ function updateLogo() {
+   const progress = reducedMotion.matches ? 1 : Math.min(1, Math.max(0, scrollY / 180));
+   header.style.setProperty('--logo-progress', String(progress));
+   queued = false;
+ }
+ addEventListener('scroll', () => {
+   if (!queued) { queued = true; requestAnimationFrame(updateLogo); }
+ }, {passive:true});
+ addEventListener('pageshow', updateLogo);
+ reducedMotion.addEventListener('change', updateLogo);
+ updateLogo();
+})();
+</script>
 </body>
 </html>
+
