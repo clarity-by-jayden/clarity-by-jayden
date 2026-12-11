@@ -9,8 +9,9 @@
     ] },
     { label: 'The Book', path: 'index.html#book' },
     { label: 'Meet Vivian', path: 'meet-vivian/index.html' },
-    { label: 'Read & Listen', path: 'index.html#resources' },
-    { label: 'Blog', path: 'blog/index.html' },
+    { label: 'Read & Listen', path: 'index.html#resources', children: [
+      { label: 'Articles', path: 'blog/index.html' },
+    ] },
     { label: 'Book Vivian', path: 'contact/index.html', button: true },
   ];
 
@@ -68,11 +69,11 @@
     const toggle = document.createElement('button');
     toggle.className = 'nav-expand';
     toggle.type = 'button';
-    toggle.setAttribute('aria-label', 'Speaking submenu');
+    toggle.setAttribute('aria-label', item.label + ' submenu');
 
     const submenu = document.createElement('div');
     submenu.className = 'nav-submenu';
-    submenu.id = 'speaking-submenu-' + navigationIndex;
+    submenu.id = item.label.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-submenu-' + navigationIndex;
     toggle.setAttribute('aria-controls', submenu.id);
     submenu.append(...item.children.map(createLink));
 
