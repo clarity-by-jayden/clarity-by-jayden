@@ -10,6 +10,7 @@
     { label: 'The Book', path: 'index.html#book' },
     { label: 'Meet Vivian', path: 'meet-vivian/index.html' },
     { label: 'Read & Listen', path: 'index.html#resources' },
+    { label: 'Blog', path: 'blog/index.html' },
     { label: 'Book Vivian', path: 'contact/index.html', button: true },
   ];
 
