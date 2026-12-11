@@ -528,7 +528,7 @@ body{background:var(--white)}
 </style>
   <script src="./nav.js" defer></script>
 <style id="overlapping-logo-trial">
-.site-header{position:sticky;top:0;z-index:15;--logo-progress:0}
+.site-header{position:relative;z-index:15;--logo-progress:0}
 .site-header .header-inner{position:relative;min-height:calc(150px - 68px * var(--logo-progress));gap:1.5rem}
 .site-header .brand{position:static;flex:none;display:block;width:calc(244px - 135px * var(--logo-progress));padding:0;background:transparent;line-height:0}
 .site-header .brand img{display:block;width:100%;height:auto}
@@ -854,6 +854,7 @@ if ('IntersectionObserver' in window) {
 </script>
 </body>
 </html>
+
 
 
 
