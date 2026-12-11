@@ -35,7 +35,6 @@
     .mobile-nav nav a{padding:.7rem .8rem;text-decoration:none}
     .mobile-nav nav a.button{background:var(--teal);color:white;border-radius:.4rem;margin-top:.3rem}
     .hero{position:relative;overflow:hidden;padding:clamp(3.2rem,7vw,6rem) 0 3rem;background:linear-gradient(135deg,#fff 5%,#f3edf7 60%,#eaf5f5 100%);border-bottom:1px solid var(--line)}
-    .hero::after{content:"";position:absolute;width:22rem;height:22rem;right:-8rem;top:-12rem;border:1px solid #7f2d8722;border-radius:50%;box-shadow:0 0 0 2.4rem #7f2d8706,0 0 0 5rem #1b9aa308;pointer-events:none}
     .hero-inner{position:relative;z-index:1;max-width:850px}
     .eyebrow{margin:0 0 .8rem;color:var(--magenta);font-size:.77rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
     h1,h2{font-family:var(--serif);font-weight:600;line-height:1.08}
@@ -80,7 +79,7 @@
     .footer-links a,.cookie-settings{justify-self:start;color:var(--white);text-underline-offset:4px}
     .cookie-settings{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
     @media(max-width:900px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.header-inner{gap:1rem}.brand img{width:118px}.nav a{padding-inline:.4rem;font-size:.82rem}}
-    @media(max-width:680px){.wrap{width:min(100% - 2rem,36rem)}.header-inner{min-height:72px}.nav{display:none}.mobile-nav{display:block}.brand img{width:112px}.hero{padding:3.3rem 0 2.3rem}.hero::after{right:-13rem;top:-13rem}.section-nav{gap:.5rem}.section-nav a{font-size:.8rem;padding:.4rem .7rem}.resource-section{padding-top:2.8rem}.section-heading{display:block}.section-heading>p{margin-top:.6rem}.resource-grid{grid-template-columns:1fr;gap:1rem}.resource-art{min-height:205px}.paper-preview{width:clamp(130px,42%,180px)}.resource-card__body{padding:1.1rem}.resource-card h3{font-size:1.2rem}.footer-inner{grid-template-columns:1fr;gap:1.6rem}.footer-links{grid-template-columns:1fr;gap:.65rem}}
+    @media(max-width:680px){.wrap{width:min(100% - 2rem,36rem)}.header-inner{min-height:72px}.nav{display:none}.mobile-nav{display:block}.brand img{width:112px}.hero{padding:3.3rem 0 2.3rem}.section-nav{gap:.5rem}.section-nav a{font-size:.8rem;padding:.4rem .7rem}.resource-section{padding-top:2.8rem}.section-heading{display:block}.section-heading>p{margin-top:.6rem}.resource-grid{grid-template-columns:1fr;gap:1rem}.resource-art{min-height:205px}.paper-preview{width:clamp(130px,42%,180px)}.resource-card__body{padding:1.1rem}.resource-card h3{font-size:1.2rem}.footer-inner{grid-template-columns:1fr;gap:1.6rem}.footer-links{grid-template-columns:1fr;gap:.65rem}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
   
     /* Use the standard subpage header. nav.js supplies the shared menu items. */
@@ -96,14 +95,11 @@
     .site-header .mobile-nav{display:none}
     .hero-inner{max-width:1100px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);align-items:center;gap:clamp(2rem,6vw,5rem)}
     .hero-copy-block{min-width:0}
-    .hero-book{justify-self:end;display:grid;gap:.9rem;width:min(100%,265px);padding:1rem 1rem 1.2rem;background:#fff;border:1px solid #e7e0ea;box-shadow:0 1.2rem 2.8rem #1c3b4a20;text-align:center;text-decoration:none;transform:rotate(2deg);transition:transform .2s ease,box-shadow .2s ease}
-    .hero-book:hover,.hero-book:focus-visible{transform:rotate(0) translateY(-3px);box-shadow:0 1.5rem 3rem #1c3b4a2a}
+    .hero-book{justify-self:center;display:grid;justify-items:center;gap:.55rem;width:min(100%,300px);text-align:center;text-decoration:none;transition:transform .2s ease}
+    .hero-book:hover,.hero-book:focus-visible{transform:translateY(-3px)}
     .hero-book:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
-    .hero-book img{display:block;width:100%;height:auto;max-height:330px;object-fit:contain;object-position:center}
-    .hero-book-caption{display:grid;gap:.12rem;color:var(--ink)}
-    .hero-book-caption>span:first-child{color:var(--magenta);font-size:.68rem;font-weight:800;letter-spacing:.14em}
-    .hero-book-caption strong{font-family:var(--serif);font-size:1.3rem;line-height:1.15}
-    .hero-book-caption>span:last-child{color:var(--teal);font-size:.88rem;font-weight:700}
+    .hero-book img{display:block;width:100%;height:auto;max-height:390px;object-fit:contain;object-position:center;mix-blend-mode:multiply;filter:drop-shadow(0 .8rem 1.1rem #1c3b4a20)}
+    .hero-book-caption{color:var(--teal);font-size:.9rem;font-weight:700;text-decoration:underline;text-underline-offset:4px}
     @media(max-width:1100px){.site-header .header-inner{min-height:82px}.site-header .brand img{width:109px}.site-header .nav{gap:clamp(.8rem,2.1vw,2.2rem)}}
     @media(max-width:850px){.site-header .header-inner{min-height:76px}.site-header .brand img{width:100px}.site-header .nav{display:none}.site-header .mobile-nav{display:block;margin-left:auto}.site-header .mobile-nav summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.6rem;padding:.45rem 0;border:0;border-radius:0;background:transparent;color:var(--ink);font-weight:700}.site-header .mobile-nav summary::after{content:"";display:block;width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}.site-header .mobile-nav nav{left:calc(-1 * (100vw - 100%) / 2);right:calc(-1 * (100vw - 100%) / 2)}}
     @media(max-width:760px){.hero-inner{grid-template-columns:1fr;gap:2rem}.hero-book{justify-self:center;width:min(66%,240px)}.hero-book img{max-height:280px}}
@@ -135,7 +131,7 @@
       </div>
       <a class="hero-book" href="https://www.amazon.com/dp/B0GCDQKTHC" target="_blank" rel="noopener noreferrer" aria-label="Get Unspoken Costs by Vivian Cobb on Amazon">
         <img src="assets/unspoken-costs-cover.webp" alt="Paperback cover of Unspoken Costs by Vivian Cobb" width="674" height="880">
-        <span class="hero-book-caption"><span>THE BOOK</span><strong>Unspoken Costs</strong><span>Get your copy <span aria-hidden="true">↗</span></span></span>
+        <span class="hero-book-caption">Get the book on Amazon <span aria-hidden="true">↗</span></span>
       </a>
     </div>
   </section>
