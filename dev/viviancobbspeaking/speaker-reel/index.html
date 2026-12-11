@@ -103,8 +103,16 @@ ul{padding-left:1.25em}
 .reel-play::before{content:"";width:0;height:0;border-block:.42rem solid transparent;border-left:.65rem solid currentColor}
 .reel-player button:focus-visible,.reel-player video:focus-visible{outline:3px solid var(--lavender);outline-offset:3px}
 .reel-error{margin:.8rem;color:var(--white)}
+.full-reel{background:var(--ink);color:var(--white);padding-block:clamp(3rem,7vw,6rem)}
+.full-reel-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.full-reel-copy h2{font-size:clamp(2.2rem,4.5vw,4.5rem);line-height:1;margin:0 0 1rem}
+.full-reel-copy p{max-width:34rem;color:var(--lavender);line-height:1.65}
+.full-reel-player{min-width:0;padding:.55rem;background:var(--ink);border:1px solid var(--lavender);box-shadow:.55rem .55rem 0 var(--teal)}
+.full-reel-screen{aspect-ratio:16/9;background:#000}
+.full-reel-screen video{display:block;width:100%;height:100%;object-fit:contain}
+.full-reel-screen video:focus-visible{outline:3px solid var(--lavender);outline-offset:3px}
 .reel-links{background:var(--lavender);padding-block:1.25rem}
-@media(max-width:900px){.wrap{width:calc(100% - 2.5rem)}.reel-layout{grid-template-columns:1fr}.reel-copy h1 em{display:inline}.reel-player{margin-right:.55rem}}
+@media(max-width:900px){.wrap{width:calc(100% - 2.5rem)}.reel-layout,.full-reel-layout{grid-template-columns:1fr}.reel-copy h1 em{display:inline}.reel-player,.full-reel-player{margin-right:.55rem}}
   </style>
 </head>
 <body>
@@ -137,6 +145,21 @@ ul{padding-left:1.25em}
             </div>
           </div>
           <p class="reel-error" id="reel-error" hidden>The player couldn’t load. <a href="assets/2026-sizzle-reel.mp4">Open the speaker reel directly</a>.</p>
+        </div>
+      </div>
+    </section>
+    <section class="full-reel" aria-labelledby="full-reel-title">
+      <div class="wrap full-reel-layout">
+        <div class="full-reel-copy">
+          <h2 id="full-reel-title">Watch the full speech.</h2>
+          <p>See Vivian deliver her keynote in full and experience the ideas, stories and practical takeaways she brings to the stage.</p>
+        </div>
+        <div class="full-reel-player">
+          <div class="full-reel-screen">
+            <video controls playsinline preload="metadata" poster="assets/stage-poster.webp" src="assets/full-speech-demo.mp4" aria-label="Vivian Cobb's full speech">
+              <a href="assets/full-speech-demo.mp4">Open Vivian Cobb's full speech</a>
+            </video>
+          </div>
         </div>
       </div>
     </section>
