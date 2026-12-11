@@ -529,21 +529,23 @@ body{background:var(--white)}
   <script src="./nav.js" defer></script>
 <style id="overlapping-logo-trial">
 .site-header{position:relative;z-index:15;--logo-progress:0}
-.site-header .header-inner{position:relative;min-height:calc(150px - 68px * var(--logo-progress));gap:1.5rem}
-.site-header .brand{position:static;flex:none;display:block;width:calc(244px - 135px * var(--logo-progress));padding:0;background:transparent;line-height:0}
+.site-header .header-inner{position:relative;min-height:94px;padding-left:310px}
+.site-header .brand{position:absolute;left:-12px;top:8px;width:calc(292px - 159px * var(--logo-progress));padding:12px;background:var(--white);line-height:0;transform-origin:top left}
 .site-header .brand img{display:block;width:100%;height:auto}
 .site-header .nav{margin-left:auto}
+.hero .hero-copy{padding-top:max(6rem,6vw)}
 @media(max-width:1100px){
- .site-header .header-inner{min-height:calc(124px - 42px * var(--logo-progress))}
- .site-header .brand{width:calc(190px - 81px * var(--logo-progress))}
+ .site-header .header-inner{padding-left:210px;min-height:82px}
+ .site-header .brand{width:calc(224px - 91px * var(--logo-progress))}
  .site-header .nav{gap:1rem}
  .site-header .nav a{font-size:.95rem}
 }
 @media(max-width:850px){
- .site-header .header-inner{min-height:calc(108px - 32px * var(--logo-progress))}
- .site-header .brand{width:calc(162px - 62px * var(--logo-progress))}
+ .site-header .header-inner{min-height:76px;padding-left:185px}
+ .site-header .brand{top:4px;left:-10px;padding:10px;width:calc(190px - 70px * var(--logo-progress))}
  .site-header .mobile-nav{margin-left:auto}
  .site-header .mobile-nav nav{left:calc(-1 * (100vw - 100%) / 2);right:calc(-1 * (100vw - 100%) / 2)}
+ .hero .hero-copy{padding-top:4.5rem}
 }
 @media(prefers-reduced-motion:reduce){.site-header{--logo-progress:1!important}}
 </style>
@@ -854,6 +856,8 @@ if ('IntersectionObserver' in window) {
 </script>
 </body>
 </html>
+
+
 
 
 
