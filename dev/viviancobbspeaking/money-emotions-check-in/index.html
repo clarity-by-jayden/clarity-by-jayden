@@ -118,6 +118,7 @@
         <p class="eyebrow">Your reflection</p>
         <h2>Where should we send it?</h2>
         <p>We’ll use your answers to prepare a short reflection and one practical next step. Enter your email to receive it.</p>
+        <!-- Connect data-endpoint to a trusted server-side handler; never put email-service secrets in this static page. -->
         <form id="email-form" data-endpoint="" novalidate>
           <label class="email-label" for="email-address">Email address</label>
           <input class="email-input" id="email-address" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
@@ -127,7 +128,7 @@
           <p class="quiz-message" id="email-message" role="status" aria-live="polite"></p>
         </form>
       </div>
-      <section class="result" id="result-panel" aria-labelledby="result-title" aria-live="polite" hidden>
+      <section class="result" id="result-panel" tabindex="-1" aria-labelledby="result-title" aria-live="polite" hidden>
         <p class="result-status" id="result-status"></p>
         <p class="eyebrow">Your check-in suggests</p>
         <h2 id="result-title"></h2>
