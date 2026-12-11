@@ -95,10 +95,10 @@
     .site-header .mobile-nav{display:none}
     .hero-inner{max-width:1100px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);align-items:center;gap:clamp(2rem,6vw,5rem)}
     .hero-copy-block{min-width:0}
-    .hero-book{justify-self:center;display:grid;justify-items:center;gap:.55rem;width:min(100%,300px);text-align:center;text-decoration:none;transition:transform .2s ease}
+    .hero-book{justify-self:center;display:grid;justify-items:center;gap:.55rem;width:min(100%,300px);background:transparent;mix-blend-mode:multiply;text-align:center;text-decoration:none;transition:transform .2s ease}
     .hero-book:hover,.hero-book:focus-visible{transform:translateY(-3px)}
     .hero-book:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
-    .hero-book img{display:block;width:100%;height:auto;max-height:390px;object-fit:contain;object-position:center;mix-blend-mode:multiply;filter:drop-shadow(0 .8rem 1.1rem #1c3b4a20)}
+    .hero-book img{display:block;width:100%;height:auto;max-height:390px;object-fit:contain;object-position:center;background:transparent;mix-blend-mode:multiply}
     .hero-book-caption{color:var(--teal);font-size:.9rem;font-weight:700;text-decoration:underline;text-underline-offset:4px}
     @media(max-width:1100px){.site-header .header-inner{min-height:82px}.site-header .brand img{width:109px}.site-header .nav{gap:clamp(.8rem,2.1vw,2.2rem)}}
     @media(max-width:850px){.site-header .header-inner{min-height:76px}.site-header .brand img{width:100px}.site-header .nav{display:none}.site-header .mobile-nav{display:block;margin-left:auto}.site-header .mobile-nav summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.6rem;padding:.45rem 0;border:0;border-radius:0;background:transparent;color:var(--ink);font-weight:700}.site-header .mobile-nav summary::after{content:"";display:block;width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}.site-header .mobile-nav nav{left:calc(-1 * (100vw - 100%) / 2);right:calc(-1 * (100vw - 100%) / 2)}}
