@@ -41,9 +41,6 @@
     h1,h2{font-family:var(--serif);font-weight:600;line-height:1.08}
     h1{max-width:720px;margin:0;font-size:clamp(2.6rem,6vw,4.7rem);letter-spacing:-.035em}
     .hero-copy{max-width:660px;margin:1.1rem 0 1.65rem;color:#3f5861;font-size:clamp(1rem,1.6vw,1.17rem)}
-    .hero-meta{display:flex;flex-wrap:wrap;gap:.6rem}
-    .meta-pill{display:inline-flex;align-items:center;gap:.5rem;padding:.5rem .8rem;background:#fff;border:1px solid #d8c1e8;border-radius:999px;color:var(--ink);font-size:.83rem;font-weight:700}
-    .meta-pill::before{content:"";width:.48rem;height:.48rem;background:var(--teal);border-radius:50%}
     .section-nav{display:flex;flex-wrap:wrap;gap:.65rem;margin:0;padding:1.5rem 0 0;list-style:none}
     .section-nav a{display:inline-flex;align-items:center;min-height:42px;padding:.45rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font-size:.88rem;font-weight:700;text-decoration:none;transition:background .18s ease,border-color .18s ease,transform .18s ease}
     .section-nav a:hover,.section-nav a:focus-visible{background:#f1e8f5;border-color:var(--lavender);transform:translateY(-1px)}
@@ -85,6 +82,28 @@
     @media(max-width:900px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.header-inner{gap:1rem}.brand img{width:118px}.nav a{padding-inline:.4rem;font-size:.82rem}}
     @media(max-width:680px){.wrap{width:min(100% - 2rem,36rem)}.header-inner{min-height:72px}.nav{display:none}.mobile-nav{display:block}.brand img{width:112px}.hero{padding:3.3rem 0 2.3rem}.hero::after{right:-13rem;top:-13rem}.section-nav{gap:.5rem}.section-nav a{font-size:.8rem;padding:.4rem .7rem}.resource-section{padding-top:2.8rem}.section-heading{display:block}.section-heading>p{margin-top:.6rem}.resource-grid{grid-template-columns:1fr;gap:1rem}.resource-art{min-height:205px}.paper-preview{width:clamp(130px,42%,180px)}.resource-card__body{padding:1.1rem}.resource-card h3{font-size:1.2rem}.footer-inner{grid-template-columns:1fr;gap:1.6rem}.footer-links{grid-template-columns:1fr;gap:.65rem}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  
+    /* Match the shared homepage header and bring the book into the downloads hero. */
+    .site-header{position:relative;z-index:15;border-bottom:4px solid var(--teal);--logo-progress:0}
+    .site-header .header-inner{position:relative;min-height:94px;padding-left:310px}
+    .site-header .brand{position:absolute;left:-12px;top:8px;width:calc(292px - 159px * var(--logo-progress));padding:12px;background:var(--white);line-height:0;transform-origin:top left;z-index:2}
+    .site-header .brand img{display:block;width:100%;height:auto}
+    .site-header .nav{margin-left:auto;gap:clamp(1rem,2.55vw,2.3rem)}
+    .site-header .nav a{font-size:.95rem}
+    .hero-inner{max-width:1100px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);align-items:center;gap:clamp(2rem,6vw,5rem)}
+    .hero-copy-block{min-width:0}
+    .hero-book{justify-self:end;display:grid;gap:.9rem;width:min(100%,265px);padding:1rem 1rem 1.2rem;background:#fff;border:1px solid #e7e0ea;box-shadow:0 1.2rem 2.8rem #1c3b4a20;text-align:center;text-decoration:none;transform:rotate(2deg);transition:transform .2s ease,box-shadow .2s ease}
+    .hero-book:hover,.hero-book:focus-visible{transform:rotate(0) translateY(-3px);box-shadow:0 1.5rem 3rem #1c3b4a2a}
+    .hero-book:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+    .hero-book img{display:block;width:100%;height:auto;max-height:330px;object-fit:contain;object-position:center}
+    .hero-book-caption{display:grid;gap:.12rem;color:var(--ink)}
+    .hero-book-caption>span:first-child{color:var(--magenta);font-size:.68rem;font-weight:800;letter-spacing:.14em}
+    .hero-book-caption strong{font-family:var(--serif);font-size:1.3rem;line-height:1.15}
+    .hero-book-caption>span:last-child{color:var(--teal);font-size:.88rem;font-weight:700}
+    @media(max-width:1100px){.site-header .header-inner{min-height:82px;padding-left:210px}.site-header .brand{width:calc(224px - 91px * var(--logo-progress))}.site-header .nav{gap:1rem}.site-header .nav a{font-size:.95rem}}
+    @media(max-width:850px){.site-header .header-inner{min-height:76px;padding-left:185px}.site-header .brand{top:4px;left:-10px;padding:10px;width:calc(190px - 70px * var(--logo-progress))}.site-header .nav{display:none}.site-header .mobile-nav{display:block;margin-left:auto}.site-header .mobile-nav nav{left:calc(-1 * (100vw - 100%) / 2);right:calc(-1 * (100vw - 100%) / 2)}}
+    @media(max-width:760px){.hero-inner{grid-template-columns:1fr;gap:2rem}.hero-book{justify-self:center;width:min(66%,240px)}.hero-book img{max-height:280px}}
+    @media(prefers-reduced-motion:reduce){.site-header{--logo-progress:1!important}.hero-book{transition:none}}
   </style>
 </head>
 <body>
@@ -101,21 +120,26 @@
   </header>
   <section class="hero" aria-labelledby="page-title">
     <div class="wrap hero-inner">
-      <p class="eyebrow">Unspoken Costs · Book companion resources</p>
-      <h1 id="page-title">Downloads for the conversations that matter.</h1>
-      <p class="hero-copy">Explore the quizzes, journal prompts, and conversation tools from <em>Unspoken Costs</em>. The resources are grouped in four parts so you can find the right place to begin.</p>
-      <div class="hero-meta" aria-label="Resource library details"><span class="meta-pill">14 free resources</span><span class="meta-pill">PDF downloads</span><span class="meta-pill">Four parts</span></div>
-      <nav aria-label="Jump to a downloads section">
-        <ul class="section-nav">
-          <li><a href="#part-1">Part One</a></li><li><a href="#part-2">Part Two</a></li><li><a href="#part-3">Part Three</a></li><li><a href="#part-4">Part Four</a></li>
-        </ul>
-      </nav>
+      <div class="hero-copy-block">
+        <h1 id="page-title">Downloads for the conversations that matter.</h1>
+        <p class="hero-copy">Explore the quizzes, journal prompts, and conversation tools from <em>Unspoken Costs</em>. The resources are grouped in four parts so you can find the right place to begin.</p>
+        <nav aria-label="Jump to a downloads section">
+          <ul class="section-nav">
+            <li><a href="#part-1">Part One</a></li><li><a href="#part-2">Part Two</a></li><li><a href="#part-3">Part Three</a></li><li><a href="#part-4">Part Four</a></li>
+          </ul>
+        </nav>
+      </div>
+      <a class="hero-book" href="https://www.amazon.com/dp/B0GCDQKTHC" target="_blank" rel="noopener noreferrer" aria-label="Get Unspoken Costs by Vivian Cobb on Amazon">
+        <img src="assets/unspoken-costs-cover.webp" alt="Paperback cover of Unspoken Costs by Vivian Cobb" width="674" height="880">
+        <span class="hero-book-caption"><span>THE BOOK</span><strong>Unspoken Costs</strong><span>Get your copy <span aria-hidden="true">↗</span></span></span>
+      </a>
     </div>
   </section>
   <main id="main" class="wrap">
       <section class="resource-section" id="part-1" aria-labelledby="part-1-title">
         <div class="section-heading">
-          <div><p class="eyebrow">DOWNLOADS</p><h2 id="part-1-title">Part One</h2></div>
+          <div>
+<h2 id="part-1-title">Part One</h2></div>
           <p>Reflect on money beliefs, emotions, and the stories behind them.</p>
         </div>
         <div class="resource-grid">
@@ -277,7 +301,8 @@
       </section>
       <section class="resource-section" id="part-2" aria-labelledby="part-2-title">
         <div class="section-heading">
-          <div><p class="eyebrow">DOWNLOADS</p><h2 id="part-2-title">Part Two</h2></div>
+          <div>
+<h2 id="part-2-title">Part Two</h2></div>
           <p>Create a shared phrase for pausing a difficult conversation safely.</p>
         </div>
         <div class="resource-grid">
@@ -303,7 +328,8 @@
       </section>
       <section class="resource-section" id="part-3" aria-labelledby="part-3-title">
         <div class="section-heading">
-          <div><p class="eyebrow">DOWNLOADS</p><h2 id="part-3-title">Part Three</h2></div>
+          <div>
+<h2 id="part-3-title">Part Three</h2></div>
           <p>Plan a financial check-in, notice what is changing, and reconnect.</p>
         </div>
         <div class="resource-grid">
@@ -363,7 +389,8 @@
       </section>
       <section class="resource-section" id="part-4" aria-labelledby="part-4-title">
         <div class="section-heading">
-          <div><p class="eyebrow">DOWNLOADS</p><h2 id="part-4-title">Part Four</h2></div>
+          <div>
+<h2 id="part-4-title">Part Four</h2></div>
           <p>Make space to consider what you want to do differently.</p>
         </div>
         <div class="resource-grid">
@@ -403,5 +430,9 @@
       </nav>
     </div>
   </footer>
+
+  <script>
+    (()=>{const header=document.querySelector('.site-header');if(!header)return;const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');let queued=false;function updateLogo(){const progress=reducedMotion.matches?1:Math.min(1,Math.max(0,scrollY/180));header.style.setProperty('--logo-progress',String(progress));queued=false}addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(updateLogo)}},{passive:true});addEventListener('pageshow',updateLogo);})();
+  </script>
 </body>
 </html>
