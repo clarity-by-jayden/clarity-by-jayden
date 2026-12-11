@@ -104,7 +104,7 @@ ul{padding-left:1.25em}
 .reel-player button:focus-visible,.reel-player video:focus-visible{outline:3px solid var(--lavender);outline-offset:3px}
 .reel-error{margin:.8rem;color:var(--white)}
 .full-reel{background:var(--ink);color:var(--white);padding-block:clamp(3rem,7vw,6rem)}
-.full-reel-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(2rem,5vw,5rem);align-items:center}
+.full-reel-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(2rem,5vw,5rem);align-items:center}
 .full-reel-copy h2{font-size:clamp(2.2rem,4.5vw,4.5rem);line-height:1;margin:0 0 1rem}
 .full-reel-copy p{max-width:34rem;color:var(--lavender);line-height:1.65}
 .full-reel-player{min-width:0;padding:.55rem;background:var(--ink);border:1px solid var(--lavender);box-shadow:.55rem .55rem 0 var(--teal)}
@@ -148,10 +148,6 @@ ul{padding-left:1.25em}
     </section>
     <section class="full-reel" aria-labelledby="full-reel-title">
       <div class="wrap full-reel-layout">
-        <div class="full-reel-copy">
-          <h2 id="full-reel-title">See a full presentation in action.</h2>
-          <p>This demo recording gives a sense of Vivian’s storytelling, ideas and delivery across a full presentation. It’s an example of the format, not the final version of a keynote.</p>
-        </div>
         <div class="full-reel-player">
           <div class="full-reel-screen">
             <div style="padding:75% 0 0 0;position:relative;">
@@ -159,6 +155,10 @@ ul{padding-left:1.25em}
             </div>
             <script src="https://player.vimeo.com/api/player.js"></script>
           </div>
+        </div>
+        <div class="full-reel-copy">
+          <h2 id="full-reel-title">See a full presentation in action.</h2>
+          <p>This demo recording gives a sense of Vivian’s storytelling, ideas and delivery across a full presentation. It’s an example of the format, not the final version of a keynote.</p>
         </div>
       </div>
     </section>
