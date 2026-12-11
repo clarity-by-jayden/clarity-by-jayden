@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1C3B4A">
+  <meta name="description" content="A private six-question check-in to help you notice what money brings up and how that may shape your next conversation.">
+  <title>Money Emotions Check-In | Vivian Cobb</title>
+  <link rel="preload" as="image" href="../media-kit/assets/horizontal-logo.webp">
+  <style>
+    :root{--ink:#1C3B4A;--teal:#1B9AA3;--violet:#7F2D87;--magenta:#8F0E85;--rose:#E7A2A6;--lavender:#D8C1E8;--white:#fff;--paper:#FBF9FC;--line:#E7E0EA;--serif:Georgia,"Times New Roman",serif;--sans:"DM Sans",Arial,sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:400 1.05rem/1.6 var(--sans)}
+    a{color:inherit}
+    a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+    .wrap{width:min(1120px,calc(100% - 2.5rem));margin-inline:auto}
+    .site-header{background:var(--white);border-bottom:4px solid var(--teal)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;min-height:82px;gap:1rem}
+    .brand img{display:block;width:132px;height:auto}
+    .header-link{font-weight:700;text-decoration-thickness:1px;text-underline-offset:4px}
+    .hero{background:var(--ink);color:var(--white);border-bottom:.55rem solid var(--teal);padding:clamp(3rem,7vw,5.8rem) 0}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(240px,.8fr);align-items:center;gap:clamp(2rem,6vw,5rem)}
+    .eyebrow{margin:0 0 .8rem;color:var(--lavender);font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+    h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.12}
+    h1{max-width:760px;margin:0;font-size:clamp(2.7rem,6.5vw,5.4rem);letter-spacing:-.045em}
+    .hero-copy{max-width:42rem;margin:1.2rem 0 1.7rem;color:#E0E9EB;font-size:clamp(1.05rem,1.8vw,1.25rem)}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.7rem 1.25rem;border:0;background:var(--magenta);color:var(--white);font:700 1rem/1.2 var(--sans);text-decoration:none;cursor:pointer;transition:background .16s ease,transform .16s ease}
+    .button:hover{background:var(--teal);transform:translateY(-1px)}
+    .hero-book{justify-self:center;width:min(100%,270px);text-align:center}
+    .hero-book img{display:block;width:100%;max-height:355px;object-fit:contain}
+    .hero-book p{margin:.5rem 0 0;color:#E0E9EB;font-size:.88rem}
+    main{padding:clamp(2.5rem,6vw,4rem) 0 5rem}
+    .intro{max-width:48rem;margin:0 auto 2rem;text-align:center}
+    .intro h2{margin:0 0 .65rem;font-size:clamp(1.9rem,4vw,2.8rem)}
+    .intro p{margin:0;color:#526970}
+    .quiz-shell{max-width:760px;margin-inline:auto;padding:clamp(1.15rem,4vw,2.4rem);background:var(--white);border:1px solid var(--line);box-shadow:0 14px 40px #1c3b4a12}
+    .quiz-top{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.4rem}
+    .quiz-count{margin:0;font-size:.9rem;font-weight:800}
+    .progress-track{height:8px;flex:1;overflow:hidden;background:#eee8f2;border-radius:999px}
+    .progress-value{width:0;height:100%;background:var(--teal);border-radius:inherit;transition:width .2s ease}
+    .question-title{margin:0 0 1rem;font:600 clamp(1.35rem,3vw,1.8rem)/1.25 var(--serif)}
+    .answer-list{display:grid;gap:.65rem;margin:0;padding:0;border:0}
+    .answer-option{position:relative;display:flex;align-items:flex-start;gap:.75rem;padding:.85rem 1rem;border:1px solid var(--line);background:var(--white);cursor:pointer;transition:border-color .15s ease,background .15s ease}
+    .answer-option:hover{border-color:var(--teal);background:#f5fbfb}
+    .answer-option:has(input:checked){border-color:var(--teal);background:#eaf5f5;box-shadow:inset 0 0 0 1px var(--teal)}
+    .answer-option input{width:1.1rem;height:1.1rem;margin:.18rem 0 0;accent-color:var(--teal);flex:none}
+    .quiz-controls{display:flex;justify-content:space-between;gap:1rem;margin-top:1.5rem}
+    .button.secondary{border:1px solid var(--line);background:transparent;color:var(--ink)}
+    .button.secondary:hover{background:#f2edf5}
+    .button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    .quiz-message{min-height:1.4em;margin:.75rem 0 0;color:#8b1d39;font-size:.9rem}
+    .email-step{max-width:580px;margin:0 auto}
+    .email-step h2{margin:0 0 .6rem;font-size:clamp(1.8rem,4vw,2.5rem)}
+    .email-step>p{margin:.5rem 0 1.2rem;color:#526970}
+    .email-label{display:block;margin:0 0 .4rem;font-weight:800}
+    .email-input{width:100%;min-height:52px;padding:.75rem .9rem;border:1px solid #829399;border-radius:0;background:var(--white);color:var(--ink);font:inherit}
+    .email-note{margin:.65rem 0 1rem;color:#526970;font-size:.88rem}
+    .updates-option{display:flex;align-items:flex-start;gap:.65rem;margin:1rem 0;color:#425b63;font-size:.9rem}
+    .updates-option input{margin:.35rem 0 0;accent-color:var(--teal)}
+    .result{padding:clamp(1.2rem,4vw,2rem);border-left:5px solid var(--teal);background:#f3edf7}
+    .result h2{margin:.25rem 0 .65rem;font-size:clamp(1.8rem,4vw,2.5rem)}
+    .result p{margin:.5rem 0}
+    .result-action{margin-top:1.2rem;padding:1rem;background:var(--white)}
+    .result-action strong{display:block;margin-bottom:.25rem}
+    .result-status{margin:0 0 1rem;color:#245b3c;font-weight:700}
+    .result-status.pending{color:#805916}
+    .result-footer{margin-top:1.2rem;font-size:.9rem}
+    .trust-note{max-width:760px;margin:1.35rem auto 0;color:#526970;text-align:center;font-size:.88rem}
+    .site-footer{padding:2rem 0;background:var(--ink);color:var(--white)}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+    .site-footer p{margin:0;color:#E0E9EB;font-size:.9rem}
+    .footer-links{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.9rem}
+    @media(max-width:760px){.hero-grid{grid-template-columns:1fr;gap:1.8rem}.hero-copy-block{text-align:center}.hero-book{width:min(58%,230px)}.hero-book img{max-height:290px}.quiz-controls .button{flex:1}.header-inner{min-height:72px}.brand img{width:112px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Vivian Cobb Speaking home"><img src="../media-kit/assets/horizontal-logo.webp" alt="Vivian Cobb" width="505" height="148"></a>
+      <a class="header-link" href="../speaking/">Speaking &amp; workshops</a>
+    </div>
+  </header>
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy-block">
+        <p class="eyebrow">A free Unspoken Costs check-in</p>
+        <h1 id="page-title">What does money bring up for you?</h1>
+        <p class="hero-copy">Take a private, six-question check-in to notice how money feels right now and what that may mean for your next conversation. You can do it on your own; no partner needed.</p>
+        <a class="button" href="#check-in">Start the check-in</a>
+      </div>
+      <a class="hero-book" href="https://www.amazon.com/dp/B0GCDQKTHC" target="_blank" rel="noopener noreferrer" aria-label="Get Unspoken Costs by Vivian Cobb on Amazon">
+        <img src="../documents/assets/unspoken-costs-cover.webp" alt="Unspoken Costs by Vivian Cobb, with a foreword by Richard Bliss" width="1098" height="1433">
+        <p>From <em>Unspoken Costs</em></p>
+      </a>
+    </div>
+  </section>
+  <main id="check-in" class="wrap">
+    <section class="intro" aria-labelledby="quiz-heading">
+      <h2 id="quiz-heading">A moment to check in with yourself</h2>
+      <p>There are no right or wrong answers. Choose what feels closest to your experience today. Your answers stay in this page until you ask for your reflection.</p>
+    </section>
+    <section class="quiz-shell" aria-label="Money Emotions Check-In Quiz">
+      <div id="quiz-question-step">
+        <div class="quiz-top">
+          <p class="quiz-count" id="quiz-count" aria-live="polite">Question 1 of 6</p>
+          <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><div class="progress-value" id="progress-value"></div></div>
+        </div>
+        <div id="question-panel"></div>
+        <div class="quiz-controls">
+          <button class="button secondary" id="previous-button" type="button" disabled>Back</button>
+          <button class="button" id="next-button" type="button" disabled>Next</button>
+        </div>
+        <p class="quiz-message" id="quiz-message" role="status" aria-live="polite"></p>
+      </div>
+      <div class="email-step" id="email-step" hidden>
+        <p class="eyebrow">Your reflection</p>
+        <h2>Where should we send it?</h2>
+        <p>We’ll use your answers to prepare a short reflection and one practical next step. Enter your email to receive it.</p>
+        <form id="email-form" data-endpoint="" novalidate>
+          <label class="email-label" for="email-address">Email address</label>
+          <input class="email-input" id="email-address" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          <p class="email-note">Your answers are used to create your reflection. They are not included in the email request.</p>
+          <label class="updates-option"><input id="updates-opt-in" name="updates_opt_in" type="checkbox"><span>Yes, I’d also like occasional tools and news from Vivian.</span></label>
+          <button class="button" id="submit-button" type="submit">Email me my reflection</button>
+          <p class="quiz-message" id="email-message" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <section class="result" id="result-panel" aria-labelledby="result-title" aria-live="polite" hidden>
+        <p class="result-status" id="result-status"></p>
+        <p class="eyebrow">Your check-in suggests</p>
+        <h2 id="result-title"></h2>
+        <p id="result-description"></p>
+        <div class="result-action"><strong>One small next step</strong><span id="result-action"></span></div>
+        <p class="result-footer">This is a prompt for reflection, not a diagnosis or assessment. Your feelings can change with the situation.</p>
+      </section>
+    </section>
+    <p class="trust-note">You can complete the quiz privately. We only send your result after you submit your email. Future updates are optional.</p>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Vivian Cobb | Author of <em>Unspoken Costs</em></p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="../documents/">Book resources</a>
+        <a href="../privacy-policy/">Privacy</a>
+        <a href="../contact/">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    const questions = [
+      {text:"When you check your bank balance, how do you usually feel?", options:[
+        ["Calm and in control","open"],["Anxious or stressed","worry"],["Guilty or avoidant","guarded"],["Excited or proud","open"],["I rarely check; it feels too overwhelming","worry"]]},
+      {text:"When you spend money on yourself, what is your emotional response?", options:[
+        ["Guilt","worry"],["Justification (\"I deserve this\")","worry"],["Joy and satisfaction","open"],["Indifference","guarded"],["Anxiety about what I should be spending on instead","worry"]]},
+      {text:"How do you feel when unexpected expenses come up?", options:[
+        ["Panicked","worry"],["Resigned (\"Oh well, easy come, easy go\")","guarded"],["Prepared","open"],["Ashamed; I can’t cover it easily","worry"],["I try not to think about it","guarded"]]},
+      {text:"When you think about the future and money, what is your most common emotion?", options:[
+        ["Overwhelm","worry"],["Hope","open"],["Avoidance","guarded"],["Excitement","open"],["Fear of not having enough","worry"]]},
+      {text:"How do you feel when you think about your past financial decisions?", options:[
+        ["Proud; I’ve made mostly wise choices","open"],["Regretful; I wish I had done things differently","worry"],["Embarrassed; I try not to think about them","guarded"],["Grateful for what I’ve learned","open"],["Unsure; I don’t really understand what I’ve done with my money","worry"]]},
+      {text:"When you anticipate a money conversation with your partner, what do you feel?", options:[
+        ["Dread or fear","worry"],["Anxiety about saying the wrong thing","worry"],["Hope that it will go well","open"],["Relief that we’re finally getting things out in the open","open"],["Numbness; I shut down emotionally","guarded"]]}
+    ];
+    const outcomes = {
+      guarded:{title:"You may be keeping some distance from money conversations.",description:"A few of your answers point toward avoiding, setting aside, or shutting down around money. That can happen when a topic feels too big or uncomfortable. Noticing the distance is a useful first step.",action:"Write down one money question you would feel comfortable understanding better, even if you are not ready to discuss it yet."},
+      worry:{title:"Money may be carrying a lot of worry for you right now.",description:"Your answers suggest that money can bring up pressure, uncertainty, or self-criticism. You do not need to solve everything at once. It may help to make one part of the conversation smaller and more specific.",action:"Choose one question you want answered, and one piece of information that would help you feel more prepared."},
+      open:{title:"You seem to have some room to open the conversation.",description:"Several of your answers suggest hope, confidence, or a willingness to engage. You can use that momentum to make the next conversation feel manageable and focused.",action:"Pick one topic and agree on a short time to talk about it, with a clear pause point if either of you needs a break."},
+      mixed:{title:"Your answers point to a mixed picture.",description:"Different money situations may bring up different feelings for you. Rather than forcing them into one label, notice which question felt strongest and what was happening around it.",action:"Choose the answer that surprised you most and write one sentence about what might be behind it."}
+    };
+    const answers = Array(questions.length).fill(null);
+    let currentQuestion = 0;
+    const questionPanel = document.querySelector('#question-panel');
+    const count = document.querySelector('#quiz-count');
+    const progress = document.querySelector('.progress-track');
+    const progressValue = document.querySelector('#progress-value');
+    const previousButton = document.querySelector('#previous-button');
+    const nextButton = document.querySelector('#next-button');
+    const questionStep = document.querySelector('#quiz-question-step');
+    const emailStep = document.querySelector('#email-step');
+    const emailForm = document.querySelector('#email-form');
+    const emailMessage = document.querySelector('#email-message');
+    const resultPanel = document.querySelector('#result-panel');
+
+    function renderQuestion(){
+      const question=questions[currentQuestion];
+      count.textContent=`Question ${currentQuestion+1} of ${questions.length}`;
+      progress.setAttribute('aria-valuenow',String(currentQuestion));
+      progressValue.style.width=`${(currentQuestion/questions.length)*100}%`;
+      previousButton.disabled=currentQuestion===0;
+      nextButton.disabled=answers[currentQuestion]===null;
+      nextButton.textContent=currentQuestion===questions.length-1?'Continue':'Next';
+      questionPanel.innerHTML=`<fieldset class="answer-list"><legend class="question-title">${question.text}</legend>${question.options.map(([label,key],index)=>`<label class="answer-option"><input type="radio" name="answer-${currentQuestion}" value="${index}" ${answers[currentQuestion]===index?'checked':''}><span>${label}</span></label>`).join('')}</fieldset>`;
+      questionPanel.querySelectorAll('input').forEach(input=>input.addEventListener('change',()=>{answers[currentQuestion]=Number(input.value);nextButton.disabled=false;document.querySelector('#quiz-message').textContent='';}));
+    }
+    function getOutcome(){
+      const totals={guarded:0,worry:0,open:0};
+      answers.forEach((answer,index)=>{const key=questions[index].options[answer][1];totals[key]++;});
+      const max=Math.max(...Object.values(totals));
+      const leaders=Object.keys(totals).filter(key=>totals[key]===max);
+      return leaders.length===1?leaders[0]:'mixed';
+    }
+    function showOutcome(key,status){
+      const outcome=outcomes[key];
+      document.querySelector('#result-status').textContent=status;
+      document.querySelector('#result-status').classList.toggle('pending',status.toLowerCase().includes('not sent'));
+      document.querySelector('#result-title').textContent=outcome.title;
+      document.querySelector('#result-description').textContent=outcome.description;
+      document.querySelector('#result-action').textContent=outcome.action;
+      questionStep.hidden=true;emailStep.hidden=true;resultPanel.hidden=false;
+      resultPanel.focus?.();
+    }
+    previousButton.addEventListener('click',()=>{if(currentQuestion>0){currentQuestion--;renderQuestion();}});
+    nextButton.addEventListener('click',()=>{
+      if(answers[currentQuestion]===null){document.querySelector('#quiz-message').textContent='Choose the answer that feels closest, then continue.';return;}
+      if(currentQuestion<questions.length-1){currentQuestion++;renderQuestion();return;}
+      progress.setAttribute('aria-valuenow',String(questions.length));progressValue.style.width='100%';
+      questionStep.hidden=true;emailStep.hidden=false;document.querySelector('#email-address').focus();
+    });
+    emailForm.addEventListener('submit',async event=>{
+      event.preventDefault();emailMessage.textContent='';
+      if(!emailForm.reportValidity())return;
+      const email=document.querySelector('#email-address').value.trim();
+      const updatesOptIn=document.querySelector('#updates-opt-in').checked;
+      const resultKey=getOutcome();
+      const endpoint=emailForm.dataset.endpoint.trim();
+      if(!endpoint){
+        showOutcome(resultKey,'Preview only: no email was sent and your address was not saved.');
+        return;
+      }
+      const submitButton=document.querySelector('#submit-button');submitButton.disabled=true;submitButton.textContent='Sending…';
+      try{
+        const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,result_key:resultKey,updates_opt_in:updatesOptIn})});
+        if(!response.ok)throw new Error('Email request failed');
+        showOutcome(resultKey,'Your reflection has been sent to your inbox.');
+      }catch{
+        emailMessage.textContent='We could not send your reflection just now. Your address was not saved. Please try again later.';
+        submitButton.disabled=false;submitButton.textContent='Email me my reflection';
+      }
+    });
+    renderQuestion();
+  </script>
+</body>
+</html>
