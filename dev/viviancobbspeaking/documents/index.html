@@ -34,12 +34,12 @@
     .mobile-nav[open] nav{position:absolute;right:0;top:calc(100% + .65rem);z-index:12;display:grid;min-width:14rem;padding:.55rem;background:var(--white);border:1px solid var(--line);border-top:3px solid var(--teal);box-shadow:0 .8rem 2rem #1c3b4a20}
     .mobile-nav nav a{padding:.7rem .8rem;text-decoration:none}
     .mobile-nav nav a.button{background:var(--teal);color:white;border-radius:.4rem;margin-top:.3rem}
-    .hero{position:relative;overflow:hidden;padding:clamp(3.2rem,7vw,6rem) 0 3rem;background:linear-gradient(135deg,#fff 5%,#f3edf7 60%,#eaf5f5 100%);border-bottom:1px solid var(--line)}
+    .hero{position:relative;overflow:hidden;padding:clamp(3.2rem,7vw,6rem) 0 3rem;background:var(--ink);color:var(--white);border-bottom:.55rem solid var(--teal)}
     .hero-inner{position:relative;z-index:1;max-width:850px}
     .eyebrow{margin:0 0 .8rem;color:var(--magenta);font-size:.77rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
     h1,h2{font-family:var(--serif);font-weight:600;line-height:1.08}
     h1{max-width:720px;margin:0;font-size:clamp(2.6rem,6vw,4.7rem);letter-spacing:-.035em}
-    .hero-copy{max-width:660px;margin:1.1rem 0 1.65rem;color:#3f5861;font-size:clamp(1rem,1.6vw,1.17rem)}
+    .hero-copy{max-width:660px;margin:1.1rem 0 1.65rem;color:#e0e9eb;font-size:clamp(1rem,1.6vw,1.17rem)}
     .section-nav{display:flex;flex-wrap:wrap;gap:.65rem;margin:0;padding:1.5rem 0 0;list-style:none}
     .section-nav a{display:inline-flex;align-items:center;min-height:42px;padding:.45rem .9rem;border:1px solid var(--line);border-radius:999px;background:var(--white);color:var(--ink);font-size:.88rem;font-weight:700;text-decoration:none;transition:background .18s ease,border-color .18s ease,transform .18s ease}
     .section-nav a:hover,.section-nav a:focus-visible{background:#f1e8f5;border-color:var(--lavender);transform:translateY(-1px)}
@@ -95,11 +95,11 @@
     .site-header .mobile-nav{display:none}
     .hero-inner{max-width:1100px;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);align-items:center;gap:clamp(2rem,6vw,5rem)}
     .hero-copy-block{min-width:0}
-    .hero-book{justify-self:center;display:grid;justify-items:center;gap:.55rem;width:min(100%,300px);background:transparent;mix-blend-mode:multiply;text-align:center;text-decoration:none;transition:transform .2s ease}
+    .hero-book{justify-self:center;display:grid;justify-items:center;gap:.55rem;width:min(100%,300px);background:transparent;text-align:center;text-decoration:none;transition:transform .2s ease}
     .hero-book:hover,.hero-book:focus-visible{transform:translateY(-3px)}
     .hero-book:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
-    .hero-book img{display:block;width:100%;height:auto;max-height:390px;object-fit:contain;object-position:center;background:transparent;mix-blend-mode:multiply}
-    .hero-book-caption{color:var(--teal);font-size:.9rem;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+    .hero-book img{display:block;width:100%;height:auto;max-height:390px;object-fit:contain;object-position:center;background:transparent}
+    .hero-book-caption{color:var(--white);font-size:.9rem;font-weight:700;text-decoration:underline;text-underline-offset:4px}
     @media(max-width:1100px){.site-header .header-inner{min-height:82px}.site-header .brand img{width:109px}.site-header .nav{gap:clamp(.8rem,2.1vw,2.2rem)}}
     @media(max-width:850px){.site-header .header-inner{min-height:76px}.site-header .brand img{width:100px}.site-header .nav{display:none}.site-header .mobile-nav{display:block;margin-left:auto}.site-header .mobile-nav summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:.6rem;padding:.45rem 0;border:0;border-radius:0;background:transparent;color:var(--ink);font-weight:700}.site-header .mobile-nav summary::after{content:"";display:block;width:8px;height:8px;border-right:2px solid;border-bottom:2px solid;transform:translateY(-2px) rotate(45deg)}.site-header .mobile-nav nav{left:calc(-1 * (100vw - 100%) / 2);right:calc(-1 * (100vw - 100%) / 2)}}
     @media(max-width:760px){.hero-inner{grid-template-columns:1fr;gap:2rem}.hero-book{justify-self:center;width:min(66%,240px)}.hero-book img{max-height:280px}}
