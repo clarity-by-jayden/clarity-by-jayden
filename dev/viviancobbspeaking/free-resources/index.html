@@ -26,7 +26,7 @@
     .button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.65rem 1.1rem;background:var(--magenta);color:var(--white);font-weight:700;text-decoration:none}
     .button:hover{background:var(--ink)}
     .mobile-nav{display:none}
-    .hero{background:var(--violet);color:var(--white);border-bottom:7px solid var(--teal);padding:clamp(3.5rem,8vw,6.5rem) 0}
+    .hero{background:var(--ink);color:var(--white);border-bottom:7px solid var(--teal);padding:clamp(3.5rem,8vw,6.5rem) 0}
     .hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.72fr);align-items:center;gap:clamp(2rem,7vw,6rem)}
     .eyebrow{margin:0 0 .8rem;color:var(--lavender);font-size:.82rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
     h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08}
@@ -38,7 +38,7 @@
     .section-heading{max-width:760px;margin-bottom:2rem}
     .section-heading h2{margin:0 0 .6rem;font-size:clamp(2rem,4vw,3rem)}
     .section-heading p{margin:0;color:#526970}
-    .resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;align-items:stretch}
+    .resource-grid{display:grid;grid-template-columns:minmax(0,800px);gap:1.25rem;align-items:stretch}
     .resource-card{display:flex;flex-direction:column;min-height:100%;overflow:hidden;background:var(--white);border:1px solid var(--line);box-shadow:0 10px 28px #1c3b4a0c}
     .resource-art{display:flex;align-items:flex-end;min-height:210px;padding:1.25rem;background:linear-gradient(135deg,#123844,#1C3B4A 55%,#345866);color:var(--white);border-bottom:5px solid var(--teal)}
     .resource-art--violet{background:linear-gradient(135deg,#51245b,#7F2D87 65%,#a65b9e)}
@@ -73,7 +73,6 @@
   <section class="hero" aria-labelledby="page-title">
     <div class="wrap hero-inner">
       <div>
-        <p class="eyebrow">Tools for the conversations that matter</p>
         <h1 id="page-title">Free resources</h1>
         <p class="hero-copy">Explore quizzes, check-ins, and practical tools to help you understand your relationship with money and start more open conversations.</p>
       </div>
@@ -95,24 +94,6 @@
             <h3>Financial Role Quiz</h3>
             <p>Explore whether you tend to lead or learn in your relationship's financial life, and get a practical prompt for starting the exchange of information.</p>
             <a class="button" href="../financial-role-quiz.html">Take the quiz</a>
-          </div>
-        </article>
-        <article class="resource-card">
-          <div class="resource-art"><span>Private check-in</span></div>
-          <div class="resource-body">
-            <p class="resource-kind">Money &amp; emotions</p>
-            <h3>Money Emotions Check-In</h3>
-            <p>Notice what money brings up for you and get a small, personal next step for your next conversation.</p>
-            <a class="button" href="../money-emotions-check-in/index.html">Start the check-in</a>
-          </div>
-        </article>
-        <article class="resource-card">
-          <div class="resource-art resource-art--rose"><span>Book companion tools</span></div>
-          <div class="resource-body">
-            <p class="resource-kind">From <em>Unspoken Costs</em></p>
-            <h3>Book Materials</h3>
-            <p>Browse the journal prompts, quizzes, and conversation activities that accompany Vivian's book.</p>
-            <a class="button" href="../documents/index.html">Explore book materials</a>
           </div>
         </article>
       </div>
