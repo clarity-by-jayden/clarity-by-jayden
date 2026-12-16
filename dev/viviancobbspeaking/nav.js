@@ -11,6 +11,7 @@
     { label: 'Meet Vivian', path: 'meet-vivian/index.html' },
     { label: 'Read & Listen', path: 'index.html#resources', children: [
       { label: 'Articles', path: 'blog/index.html' },
+      { label: 'Free Resources', path: 'free-resources/index.html' },
     ] },
     { label: 'Book Vivian', path: 'contact/index.html', button: true },
   ];

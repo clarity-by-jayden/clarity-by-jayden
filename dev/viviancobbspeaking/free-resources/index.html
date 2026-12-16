@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1C3B4A">
+  <meta name="description" content="Free quizzes, check-ins, and practical tools from Vivian Cobb to help you have more open conversations about money and relationships.">
+  <title>Free Resources | Vivian Cobb</title>
+  <link rel="preload" as="image" href="../media-kit/assets/horizontal-logo.webp">
+  <script src="../nav.js" defer></script>
+  <style>
+    :root{--ink:#1C3B4A;--teal:#1B9AA3;--violet:#7F2D87;--magenta:#8F0E85;--rose:#E7A2A6;--lavender:#D8C1E8;--white:#fff;--paper:#FBF9FC;--line:#E7E0EA;--serif:Georgia,"Times New Roman",serif;--sans:"DM Sans",Arial,sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:400 1.08rem/1.65 var(--sans)}
+    a{color:inherit}
+    a:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+    .wrap{width:min(1200px,calc(100% - 3rem));margin-inline:auto}
+    .site-header{position:relative;z-index:2;background:var(--white);border-bottom:4px solid var(--teal)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;min-height:88px;gap:1.25rem}
+    .brand{display:inline-block;flex:none;line-height:0}
+    .brand img{display:block;width:122px;height:auto}
+    .nav{display:flex;align-items:center;gap:clamp(1rem,2.5vw,2.2rem)}
+    .nav a,.mobile-nav a{font-size:1rem;font-weight:700;text-decoration:none}
+    .nav a:not(.button):hover,.nav [aria-current]{text-decoration:underline;text-underline-offset:5px}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:.65rem 1.1rem;background:var(--magenta);color:var(--white);font-weight:700;text-decoration:none}
+    .button:hover{background:var(--ink)}
+    .mobile-nav{display:none}
+    .hero{background:var(--violet);color:var(--white);border-bottom:7px solid var(--teal);padding:clamp(3.5rem,8vw,6.5rem) 0}
+    .hero-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.72fr);align-items:center;gap:clamp(2rem,7vw,6rem)}
+    .eyebrow{margin:0 0 .8rem;color:var(--lavender);font-size:.82rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+    h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08}
+    h1{max-width:760px;margin:0;font-size:clamp(3rem,7vw,6rem);letter-spacing:-.045em}
+    .hero-copy{max-width:700px;margin:1.2rem 0 0;color:#F2EAF5;font-size:clamp(1.08rem,2vw,1.3rem)}
+    .hero-aside{padding:1.5rem 1.6rem;border-left:5px solid var(--teal);background:#1c3b4a40}
+    .hero-aside p{margin:0;color:#F2EAF5}
+    main{padding:clamp(2.8rem,6vw,4.5rem) 0 5rem}
+    .section-heading{max-width:760px;margin-bottom:2rem}
+    .section-heading h2{margin:0 0 .6rem;font-size:clamp(2rem,4vw,3rem)}
+    .section-heading p{margin:0;color:#526970}
+    .resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;align-items:stretch}
+    .resource-card{display:flex;flex-direction:column;min-height:100%;overflow:hidden;background:var(--white);border:1px solid var(--line);box-shadow:0 10px 28px #1c3b4a0c}
+    .resource-art{display:flex;align-items:flex-end;min-height:210px;padding:1.25rem;background:linear-gradient(135deg,#123844,#1C3B4A 55%,#345866);color:var(--white);border-bottom:5px solid var(--teal)}
+    .resource-art--violet{background:linear-gradient(135deg,#51245b,#7F2D87 65%,#a65b9e)}
+    .resource-art--rose{background:linear-gradient(135deg,#47384e,#77537b 55%,#b67f86)}
+    .resource-art span{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#e8d5f0}
+    .resource-body{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:1.35rem}
+    .resource-kind{margin:0 0 .4rem;color:var(--magenta);font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .resource-body h3{margin:0 0 .7rem;font-size:1.65rem;letter-spacing:-.02em}
+    .resource-body p{margin:0 0 1.25rem;color:#526970}
+    .resource-body .button{margin-top:auto}
+    .book-note{margin:2rem 0 0;padding:1.2rem 1.35rem;border-left:5px solid var(--teal);background:#F0E8F5;color:var(--ink)}
+    .book-note p{margin:0}
+    .site-footer{padding:2.25rem 0;background:var(--ink);color:var(--white)}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:1.25rem;flex-wrap:wrap}
+    .footer-logo{display:inline-block;margin-bottom:.6rem;line-height:0}
+    .footer-logo img{display:block;width:145px;height:auto;filter:brightness(0) invert(1)}
+    .site-footer p{margin:0;color:#E0E9EB;font-size:.9rem}
+    .footer-links{display:flex;gap:.8rem 1.4rem;flex-wrap:wrap;font-size:.92rem}
+    @media(max-width:900px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-inner{grid-template-columns:1fr .75fr}}
+    @media(max-width:760px){.wrap{width:calc(100% - 2.5rem)}.nav{display:none}.mobile-nav{display:block}.mobile-nav summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-weight:700}.mobile-nav summary::-webkit-details-marker{display:none}.mobile-nav nav{position:absolute;top:100%;left:0;right:0;display:grid;gap:.35rem;background:var(--white);padding:1rem 1.25rem 1.4rem;border-top:1px solid var(--line)}.mobile-nav nav>a:not(.button){display:flex;align-items:center;min-height:44px}.header-inner{min-height:74px}.brand img{width:108px}.hero-inner{grid-template-columns:1fr}.hero-aside{max-width:550px}.resource-grid{grid-template-columns:1fr}.resource-art{min-height:170px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html" aria-label="Vivian Cobb Speaking home"><img src="../media-kit/assets/horizontal-logo.webp" alt="Vivian Cobb" width="505" height="148"></a>
+      <nav class="nav" aria-label="Main navigation" data-shared-nav></nav>
+      <details class="mobile-nav"><summary>Menu</summary><nav aria-label="Mobile navigation" data-shared-nav></nav></details>
+    </div>
+  </header>
+  <section class="hero" aria-labelledby="page-title">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="eyebrow">Tools for the conversations that matter</p>
+        <h1 id="page-title">Free resources</h1>
+        <p class="hero-copy">Explore quizzes, check-ins, and practical tools to help you understand your relationship with money and start more open conversations.</p>
+      </div>
+      <aside class="hero-aside"><p>Start wherever feels right. You can use these resources on your own, then decide what you want to bring into a conversation with someone else.</p></aside>
+    </div>
+  </section>
+  <main class="wrap">
+    <section aria-labelledby="resources-heading">
+      <div class="section-heading">
+        <p class="eyebrow">Choose a place to begin</p>
+        <h2 id="resources-heading">Tools to help you move forward</h2>
+        <p>Each resource offers a different way to reflect, learn, or take one small next step.</p>
+      </div>
+      <div class="resource-grid">
+        <article class="resource-card">
+          <div class="resource-art resource-art--violet"><span>Interactive quiz</span></div>
+          <div class="resource-body">
+            <p class="resource-kind">Relationships &amp; money</p>
+            <h3>Financial Role Quiz</h3>
+            <p>Explore whether you tend to lead or learn in your relationship's financial life, and get a practical prompt for starting the exchange of information.</p>
+            <a class="button" href="../financial-role-quiz.html">Take the quiz</a>
+          </div>
+        </article>
+        <article class="resource-card">
+          <div class="resource-art"><span>Private check-in</span></div>
+          <div class="resource-body">
+            <p class="resource-kind">Money &amp; emotions</p>
+            <h3>Money Emotions Check-In</h3>
+            <p>Notice what money brings up for you and get a small, personal next step for your next conversation.</p>
+            <a class="button" href="../money-emotions-check-in/index.html">Start the check-in</a>
+          </div>
+        </article>
+        <article class="resource-card">
+          <div class="resource-art resource-art--rose"><span>Book companion tools</span></div>
+          <div class="resource-body">
+            <p class="resource-kind">From <em>Unspoken Costs</em></p>
+            <h3>Book Materials</h3>
+            <p>Browse the journal prompts, quizzes, and conversation activities that accompany Vivian's book.</p>
+            <a class="button" href="../documents/index.html">Explore book materials</a>
+          </div>
+        </article>
+      </div>
+      <aside class="book-note"><p>These resources support reflection and conversation. They are not a substitute for professional financial, legal, or therapeutic advice.</p></aside>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div><a class="footer-logo" href="../index.html" aria-label="Vivian Cobb Speaking home"><img src="../media-kit/assets/horizontal-logo.webp" alt="Vivian Cobb" width="505" height="148"></a><p>Keynote Speaker &amp; Award-Winning Author · Colorado Springs, Colorado</p></div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="mailto:vivian@viviancobbspeaking.com">Email Vivian</a>
+        <a href="../blog/index.html">Articles</a>
+        <a href="../privacy-policy/index.html">Vivian's privacy policy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
