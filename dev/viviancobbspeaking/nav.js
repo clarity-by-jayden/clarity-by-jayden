@@ -18,10 +18,11 @@
 
   const styles = document.createElement('style');
   styles.textContent = `
+    .nav{gap:clamp(.8rem,1.75vw,1.6rem)}
     .nav-group{position:relative}
-    .nav-group-row{display:flex;align-items:center}
+    .nav-group-row{display:flex;align-items:center;gap:.1rem}
     .nav-expand{
-      display:grid;place-items:center;min-width:32px;min-height:44px;padding:0;
+      display:grid;place-items:center;min-width:26px;min-height:44px;padding:0;
       border:0;background:transparent;color:inherit;cursor:pointer
     }
     .nav-expand::after{
