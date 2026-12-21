@@ -528,6 +528,8 @@ body{background:var(--white)}
 /* Keep the site newsletter heading and hide duplicated Constant Contact signup copy. */
 #newsletter .ctct-form-custom [data-qe-id="form-title"],
 #newsletter .ctct-form-custom [data-qe-id="form-description"]{display:none!important}
+/* Hide only the decorative Constant Contact branding footer; retain the consent notice. */
+#newsletter .ctct-inline-form .ctct-form-footer:has([data-qe-id="form-branding"]){display:none!important}
 @media(max-width:760px){.newsletter-inner{grid-template-columns:minmax(0,1fr)}}
 </style>
   <script src="./nav.js" defer></script>
