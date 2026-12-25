@@ -34,16 +34,10 @@
 <div class="voucher">
 <p class="tag">Your Christmas gift</p>
 <h3>Waterstones</h3>
-<p id="amount" class="amount" hidden></p>
+<p class="amount">£10</p>
 <p class="description">Your next chapter awaits.</p>
-<button class="action" id="reveal" hidden aria-expanded="false" aria-controls="details">Reveal your voucher</button>
-<div class="details" id="details" hidden>
-<div id="code-row" class="credential" hidden><div><label>Gift card number</label><code id="code"></code></div><button class="copy" type="button" data-copy="code">Copy</button></div>
-<div id="pin-row" class="credential" hidden><div><label>PIN</label><code id="pin"></code></div><button class="copy" type="button" data-copy="pin">Copy</button></div>
-<a class="link" id="voucher-link" hidden target="_blank" rel="noopener noreferrer">Open your gift card</a>
-<a class="link secondary" href="https://www.waterstones.com/" target="_blank" rel="noopener noreferrer">Explore Waterstones</a>
-</div>
-<p id="preview" class="description">Your voucher will be available with your personal gift link.</p>
+<a class="link" href="https://www.waterstones.com/" target="_blank" rel="noopener noreferrer">Find your next book</a>
+<p class="description" style="margin:12px 0 0;font-size:12px;">I'll send your voucher separately.</p>
 </div>
 </section>
 </div>
@@ -55,16 +49,6 @@
 const by=id=>document.getElementById(id), book=by('book'), scene=document.querySelector('.scene'), open=by('open'), inside=by('inside'), back=by('back');
 function setOpen(value){book.classList.toggle('open',value);scene.classList.toggle('open',value);open.setAttribute('aria-expanded',String(value));inside.inert=!value;(value?by('greeting'):open).focus({preventScroll:true})}
 open.addEventListener('click',()=>setOpen(true));back.addEventListener('click',()=>setOpen(false));
-let data=new URLSearchParams(location.hash.slice(1));
-const amount=data.get('amount'), code=data.get('code'), pin=data.get('pin'), rawLink=data.get('voucher');let voucherURL=null;
-try{const u=new URL(rawLink);if(u.protocol==='https:'&& (u.hostname==='waterstones.com'||u.hostname.endsWith('.waterstones.com')))voucherURL=u.href}catch(e){}
-if(amount){by('amount').textContent=amount;by('amount').hidden=false}
-if(code){by('code').textContent=code;by('code-row').hidden=false}
-if(pin){by('pin').textContent=pin;by('pin-row').hidden=false}
-if(voucherURL){by('voucher-link').href=voucherURL;by('voucher-link').hidden=false}
-if(code||pin||voucherURL){by('preview').hidden=true;by('reveal').hidden=false}
-by('reveal').addEventListener('click',()=>{by('details').hidden=false;by('reveal').hidden=true;by('reveal').setAttribute('aria-expanded','true');const target=by('details').querySelector('div:not([hidden]) button,a:not([hidden])');if(target)target.focus()});
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const content=by(b.dataset.copy);try{await navigator.clipboard.writeText(content.textContent);b.textContent='Copied!';setTimeout(()=>b.textContent='Copy',1300)}catch(e){const range=document.createRange();range.selectNodeContents(content);window.getSelection().removeAllRanges();window.getSelection().addRange(range);b.textContent='Selected'}}));
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const snow=document.querySelector('.snow');for(let i=0;i<23;i++){const f=document.createElement('span');f.className='flake';f.textContent=i%3===0?'✧':'·';f.style.left=(i*41.7%100)+'%';f.style.fontSize=(8+i%9)+'px';f.style.animationDuration=(12+i%10)+'s';f.style.animationDelay=(-i*2.1)+'s';snow.appendChild(f)}}
 })();
 </script>
