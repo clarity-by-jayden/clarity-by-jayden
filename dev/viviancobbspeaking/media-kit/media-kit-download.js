@@ -1,4 +1,4 @@
-/* Add the MC script to the existing media-kit ZIP without recompressing photos. */
+/* Add the emcee script to the existing media-kit ZIP without recompressing photos. */
 (function(){
   'use strict';
   function crc32(bytes){
@@ -47,14 +47,14 @@
     try{
       const [zip,intro]=await Promise.all([fetch(link.href),fetch(new URL('assets/mc-introduction.txt',document.baseURI))]);
       if(!zip.ok||!intro.ok)throw Error('Download unavailable');
-      const blob=addFileToZip(await zip.arrayBuffer(),'mc-introduction.txt',new Uint8Array(await intro.arrayBuffer()));
+      const blob=addFileToZip(await zip.arrayBuffer(),'emcee-introduction.txt',new Uint8Array(await intro.arrayBuffer()));
       const url=URL.createObjectURL(blob);
       const a=document.createElement('a');a.href=url;a.download='vivian-cobb-media-kit.zip';document.body.appendChild(a);a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(url),60000);status.textContent='Media kit ready.';
     }catch{
       status.replaceChildren(document.createTextNode('Could not combine the downloads. '));
       const a=document.createElement('a');a.href=link.href;a.download='vivian-cobb-media-kit.zip';a.textContent='Download original media kit';status.append(a,document.createTextNode(' and '));
-      const b=document.createElement('a');b.href='assets/mc-introduction.txt';b.download='mc-introduction.txt';b.textContent='download MC introduction separately';status.append(b,document.createTextNode('.'));
+      const b=document.createElement('a');b.href='assets/mc-introduction.txt';b.download='emcee-introduction.txt';b.textContent='download emcee introduction separately';status.append(b,document.createTextNode('.'));
     }finally{busy=false;link.removeAttribute('aria-busy');}
   });
 })();
