@@ -90,8 +90,8 @@ ul{padding-left:1.25em}
   background:color-mix(in srgb,var(--lavender) 68%,var(--white));padding:1.4rem;display:grid;place-items:center;
   min-height:clamp(410px,38vw,545px);border-bottom:7px solid var(--teal)
 }
-.book-cover{position:relative;overflow:hidden;width:min(81%,370px);mix-blend-mode:multiply}
-.book-cover img{width:100%}
+.book-cover{position:relative;overflow:hidden;width:min(81%,370px);mix-blend-mode:normal;clip-path:polygon(4.45% 8.18%,84.27% .45%,92.88% 2.39%,92.88% 91.82%,12.17% 98.64%,4.75% 96.25%)}
+.book-cover img{display:block;width:100%;height:auto}
 .book-award-seal{filter:drop-shadow(0 .23rem .32rem #1c3b4a55)}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
   .book-cover::after{
