@@ -4,7 +4,7 @@
   const menuLinks = [
     { label: 'Speaking', path: 'speaking/index.html', children: [
       { label: 'Workshops', path: 'workshops/index.html' },
-      { label: 'Retreats', path: 'retreats/index.html' },
+      { label: 'Couples Cohorts', path: 'couples-cohorts/index.html' },
       { label: 'Media Kit', path: 'media-kit/index.html' },
     ] },
     { label: 'The Book', path: 'index.html#book' },
