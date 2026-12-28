@@ -184,10 +184,10 @@ ul{padding-left:1.25em}
 .interest-form{position:relative;background:var(--white);border-top:3px solid var(--teal)}
 .interest-embed{display:block;width:100%;border:0}
 /* Match the contact form's lower-right badge treatment, leaving the submit area clear. */
-.interest-form::after{content:"";position:absolute;right:0;bottom:0;width:clamp(0px,calc(100% - 140px),180px);height:64px;background:var(--white);pointer-events:none}
+.interest-form::after{content:"";position:absolute;right:0;bottom:0;width:clamp(0px,calc(100% - 150px),350px);height:190px;background:var(--white);pointer-events:none;z-index:1}
 .interest-fallback{font-size:.95rem;margin-top:1.25rem}
 .interest-fallback a{font-weight:700;text-underline-offset:3px}
-@media(max-width:600px){.interest-content{width:calc(100% - 2rem)}.interest-form::after{height:52px}}
+@media(max-width:600px){.interest-content{width:calc(100% - 2rem)}.interest-form::after{height:175px}}
   </style>
   <script src="../nav.js" defer></script>
 </head>
@@ -219,7 +219,7 @@ ul{padding-left:1.25em}
       <div class="wrap">
         <a class="interest-back" href="../couples-cohorts/index.html">← Back to Couples Cohorts</a>
         <h1>Register Your Interest</h1>
-        <p>Interested in joining a future Couples Cohort? Tell Vivian a little about your interests. Completing this form is an expression of interest, not a commitment to take part.</p>
+        <p>Register your interest in the Couples Cohort by completing the form below. There’s no commitment to take part at this stage.</p>
       </div>
     </header>
     <section class="wrap interest-content" aria-label="Couples Cohorts interest form">
