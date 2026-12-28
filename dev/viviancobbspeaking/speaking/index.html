@@ -154,17 +154,33 @@ ul{padding-left:1.25em}
 .keynotes .format{margin-bottom:clamp(2rem,4vw,4rem)}
 .keynote{
   border-top:2px solid var(--teal);padding-block:clamp(1.7rem,3.9vw,3.75rem);
-  display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:clamp(1.75rem,5.3vw,6rem)
+  display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.75rem,3.8vw,3rem)
 }
 .keynote:last-child{border-bottom:2px solid var(--teal)}
-.keynote .eyebrow{color:var(--violet);margin-bottom:.7rem}
+.keynote-intro{
+  display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);
+  gap:clamp(1.5rem,4.5vw,4.5rem);align-items:start
+}
 .keynote h3{font-size:clamp(2.2rem,4.15vw,4.65rem);line-height:.96;overflow-wrap:break-word}
-.keynote h3 span{display:block;font-size:.65em;line-height:1.05;margin-top:.4rem;color:var(--violet)}
+.keynote h3 span{display:block;font-size:.65em;line-height:1.05;margin-top:.65rem;color:var(--violet)}
 .keynote .audience{margin-top:1.15rem}
-.takeaways .keynote-hook{margin-bottom:1.25rem}
-.takeaways h4{font:700 1.02rem/1.4 var(--sans);margin:1.2rem 0 .35rem}
-.takeaways ul{margin:0}
-.takeaways li+li{margin-top:.35rem}
+.keynote-hook{font-weight:700;margin-bottom:1rem}
+.keynote-themes{
+  background:var(--lavender);padding:clamp(1.25rem,3vw,2.75rem);
+  color:var(--ink)
+}
+.keynote-themes h4{font:400 clamp(1.6rem,2.5vw,2.35rem)/1.1 var(--serif);margin:0 0 1.4rem;color:var(--violet)}
+.keynote-themes ul{
+  list-style:none;padding:0;margin:0;display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.5vw,2rem)
+}
+.keynote-themes li{margin:0;padding-top:1rem;border-top:2px solid var(--teal)}
+.keynote-themes li strong{display:block;margin-bottom:.45rem;font-weight:700;font-size:1.05em}
+.keynote .keynote-summary{max-width:85ch;margin:0}
+@media(max-width:850px){
+  .keynote-intro,.keynote-themes ul{grid-template-columns:minmax(0,1fr)}
+  .keynote-themes ul{gap:1.2rem}
+}
 .organizer{background:var(--lavender);padding-block:clamp(3rem,6vw,6rem)}
 .organizer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.2rem,5vw,5rem);align-items:center}
 .organizer h2{font-size:clamp(2.7rem,5.7vw,6rem);line-height:.92}
@@ -240,21 +256,25 @@ ul{padding-left:1.25em}
         <h2 id="keynotes-title">Vivian’s signature keynote</h2>
         <p class="format">Available in person and virtually.</p>
         <article class="keynote">
+          <div class="keynote-intro">
           <div>
             <h3>Unspoken to Understood<span>The money mindset behind the conversations your clients navigate</span></h3>
             <p class="audience"><strong>For:</strong> Financial therapists, financial wellness professionals, and relationship-focused organizations.</p>
           </div>
-          <div class="takeaways">
+          <div class="keynote-description">
             <p class="keynote-hook">When the people you support are talking about a credit card bill, why can it feel like so much more?</p>
             <p>Each of us brings a lifetime of money lessons into our relationships, most of them never spoken aloud. Vivian Cobb learned what silence can cost when her husband was dying and she saw their finances for the first time. With candor, warmth, and humor, she explores what sits beneath the silence, offering a personal perspective on the experiences and beliefs that may shape the conversations you encounter in your work.</p>
+          </div>
+          </div>
+          <div class="keynote-themes">
             <h4>How this keynote supports your work</h4>
             <ul>
               <li><strong>What people were taught:</strong> how social conditioning can shape beliefs about who handles money and what feels acceptable to discuss.</li>
               <li><strong>What people tell themselves:</strong> how the money stories people carry may influence their choices and conversations.</li>
               <li><strong>What people feel:</strong> how emotions around money can shape what gets said, what stays unspoken, and how financial conversations are experienced.</li>
             </ul>
-            <p class="keynote-summary">Your audience will be invited to consider these insights alongside their own professional expertise and reflect on the human experiences behind the financial conversations they encounter.</p>
           </div>
+          <p class="keynote-summary">Your audience will be invited to consider these insights alongside their own professional expertise and reflect on the human experiences behind the financial conversations they encounter.</p>
         </article>
       </div>
     </section>
